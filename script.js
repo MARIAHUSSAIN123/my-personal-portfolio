@@ -90,56 +90,53 @@ function spin(t){
 spin(0);
 addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
   s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
-/* ---------- Opening: chess board -> puzzle (MARIA) -> portfolio ---------- */
+/* ---------- Opening: knight's tour se tasveer khulti hai ---------- */
 (()=>{
   let done=false;
   const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
   $("#skip").onclick=finish;
   if(calm){finish();return}
   document.body.classList.add("locked");
-  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2,cy=H*.44;
+  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2;
+  const S=Math.min(W*.9,H*.54,560),q=S/8,bx=cx-S/2,by=H*.42-S/2;
+  /* Warnsdorff rule: agli chaal woh jahan se aage sab se kam raaste hon */
+  const M=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],used=new Set(["0,7"]),path=[[0,7]];
+  const next=([x,y])=>M.map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&a<8&&b>=0&&b<8&&!used.has(a+","+b));
+  const far=([x,y])=>(x-3.5)**2+(y-3.5)**2;
+  while(path.length<64){const n=next(path[path.length-1]).sort((a,b)=>next(a).length-next(b).length||far(b)-far(a))[0];if(!n)break;used.add(n+"");path.push(n)}
+  const STEP=.062,TOUR=.5+path.length*STEP;let t0;
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
-  const S=Math.min(W*.86,H*.62,520),q=S/8,bx=cx-S/2,by=cy-S/2;
-  const path=[[1,7],[2,5],[4,4],[3,2],[5,3]];
-  const COLS=10,ROWS=3;let word,pieces,t0;
-  const build=()=>{
-    word=document.createElement("canvas");const x=word.getContext("2d"),max=W*.9;
-    x.font="800 200px Syne, Arial, sans-serif";
-    const fs=Math.min(190,200*max/x.measureText("MARIA").width*.96);
-    word.width=Math.ceil(max);word.height=Math.ceil(fs*1.3);
-    x.font=`800 ${fs}px Syne, Arial, sans-serif`;x.textAlign="center";x.textBaseline="middle";
-    const gr=x.createLinearGradient(0,0,word.width,0);gr.addColorStop(0,"#2164ff");gr.addColorStop(.5,"#65e0ff");gr.addColorStop(1,"#9b6bff");
-    x.fillStyle=gr;x.fillText("MARIA",word.width/2,word.height/2);
-    pieces=[];for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++)pieces.push({r,k,x:Math.random()*W,y:Math.random()*H,d:Math.random()*.5,a:Math.random()*3-1.5});
+  const img=new Image();img.onerror=finish;
+  img.onload=()=>{
+    const pic=document.createElement("canvas");pic.width=pic.height=Math.round(S);
+    const p=pic.getContext("2d"),bg=p.createRadialGradient(S/2,S*.4,0,S/2,S/2,S*.75);
+    bg.addColorStop(0,"#2450d8");bg.addColorStop(1,"#080b24");p.fillStyle=bg;p.fillRect(0,0,S,S);
+    const side=Math.min(img.width,img.height);
+    p.drawImage(img,(img.width-side)/2,0,side,side,0,0,S,S);
+    requestAnimationFrame(function frame(now){
+      if(done)return;t0??=now;const t=(now-t0)/1000,whole=ease((t-TOUR)/.5),moves=Math.max(0,(t-.5)/STEP);
+      g.fillStyle="#07050a";g.fillRect(0,0,W,H);
+      for(let r=0;r<8;r++)for(let k=0;k<8;k++){g.globalAlpha=ease((t-(r+k)*.02)/.25);g.fillStyle=(r+k)%2?"#10163a":"#1d2a63";g.fillRect(bx+k*q,by+r*q,q+.5,q+.5)}
+      path.forEach(([k,r],n)=>{
+        const f=ease((moves-n)/5);if(!f)return;
+        g.globalAlpha=1;const w=q*Math.abs(Math.cos((1-f)*Math.PI/2));
+        g.drawImage(pic,k*q,r*q,q,q,bx+k*q+(q-w)/2,by+r*q,w+.5,q+.5);
+        g.globalAlpha=(1-f)*.8+.25*(1-whole);g.strokeStyle="#65e0ff";g.strokeRect(bx+k*q,by+r*q,q,q);
+      });
+      const m=Math.min(moves,path.length-1),i=Math.min(Math.floor(m),path.length-2),f=ease(m-i),[x1,y1]=path[i],[x2,y2]=path[i+1];
+      g.globalAlpha=1-whole;g.font=`${q*.95}px serif`;g.textAlign="center";g.textBaseline="middle";g.shadowColor="#65e0ff";g.shadowBlur=20;g.fillStyle="#fff";
+      g.fillText("\u265E\uFE0E",bx+(x1+(x2-x1)*f+.5)*q,by+(y1+(y2-y1)*f+.5)*q-Math.sin(f*Math.PI)*q*.6);
+      const n=ease((t-TOUR-.2)/.6);
+      g.globalAlpha=n;g.shadowBlur=12;
+      const fit=(txt,font,size,y)=>{g.font=font.replace("#",size);const w=g.measureText(txt).width;if(w>W*.92)g.font=font.replace("#",size*W*.92/w);g.fillText(txt,cx,y+(1-n)*24)};
+      fit("Maria Hussain","800 #px Syne, Arial, sans-serif",Math.min(S*.11,46),by+S+34);
+      g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer","500 #px Outfit, Arial, sans-serif",18,by+S+68);
+      g.shadowBlur=0;g.globalAlpha=1;
+      $("#solving").textContent=t<TOUR?`> knight's tour: ${Math.min(64,Math.floor(moves)+1)} / 64`:"> checkmate \u2713 welcome to my portfolio";
+      if(t<TOUR+2.6)requestAnimationFrame(frame);else finish();
+    });
   };
-  function board(t){
-    const out=1-ease((t-2.3)/.4);if(out<=0)return;
-    for(let r=0;r<8;r++)for(let k=0;k<8;k++){
-      const s=ease((t-(r+k)*.05)/.35)*out;g.globalAlpha=s;g.fillStyle=(r+k)%2?"#14286b":"#cfefff";
-      g.fillRect(bx+k*q+q*(1-s)/2,by+r*q+q*(1-s)/2,q*s+.5,q*s+.5)}
-    const m=Math.max(0,Math.min(path.length-1.001,(t-.8)/.35)),i=Math.floor(m),f=ease(m-i),[x1,y1]=path[i],[x2,y2]=path[i+1];
-    g.globalAlpha=ease((t-.6)/.3)*out;g.font=`${q*.95}px serif`;g.textAlign="center";g.textBaseline="middle";
-    g.shadowColor="#2164ff";g.shadowBlur=18;g.fillStyle="#7b4dff";
-    g.fillText("\u265E\uFE0E",bx+(x1+(x2-x1)*f+.5)*q,by+(y1+(y2-y1)*f+.5)*q-Math.sin(f*Math.PI)*q*.7);
-    g.shadowBlur=0;g.globalAlpha=1;
-  }
-  function puzzle(t){
-    if(t<2.5)return;
-    const pw=word.width/COLS,ph=word.height/ROWS,ox=cx-word.width/2,oy=cy-word.height/2;
-    for(const p of pieces){
-      const f=ease((t-2.6-p.d)/1.1),x=p.x+(ox+p.k*pw-p.x)*f,y=p.y+(oy+p.r*ph-p.y)*f;
-      g.save();g.globalAlpha=ease((t-2.5)/.3);g.translate(x+pw/2,y+ph/2);g.rotate(p.a*(1-f));
-      g.drawImage(word,p.k*pw,p.r*ph,pw,ph,-pw/2,-ph/2,pw+.5,ph+.5);
-      g.strokeStyle=`rgba(101,224,255,${.6*(1-ease((t-4.3)/.3))})`;g.strokeRect(-pw/2,-ph/2,pw,ph);g.restore();
-    }
-  }
-  function frame(now){
-    if(done)return;t0??=now;const t=(now-t0)/1000;
-    g.fillStyle="#07050a";g.fillRect(0,0,W,H);board(t);puzzle(t);
-    $("#solving").textContent=t<2.5?"> your move\u2026":t<4.3?"> solving puzzle\u2026":"> maria.portfolio.launch()";
-    if(t<5.2)requestAnimationFrame(frame);else finish();
-  }
-  Promise.race([document.fonts.load("800 190px Syne").catch(()=>{}),new Promise(r=>setTimeout(r,700))]).then(()=>{build();requestAnimationFrame(frame)});
+  img.src="maria-cut.webp";
 })();
 
 /* ---------- Small effects ---------- */
