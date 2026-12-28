@@ -90,55 +90,81 @@ function spin(t){
 spin(0);
 addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
   s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
-/* ---------- Opening: projects -> mosaic -> tasveer -> naam ---------- */
+/* ---------- Opening: 3D shatranj, ghora board tor deta hai ---------- */
 (()=>{
   let done=false;
   const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
   $("#skip").onclick=finish;
   if(calm){finish();return}
   document.body.classList.add("locked");
-  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2;
-  const S=Math.min(W*.92,H*.56,580),N=W<800?17:23,q=S/N,bx=cx-S/2,by=H*.41-S/2,mid=(N-1)/2;
-  const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
-  const square=(img,s,top)=>{const o=document.createElement("canvas");o.width=o.height=s;const x=o.getContext("2d"),m=Math.min(img.width,img.height);
-    x.drawImage(img,(img.width-m)/2,top?0:(img.height-m)/2,m,m,0,0,s,s);return o};
-  const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
-  const names=["sahulat-anim","support-anim","travel","promaster","lyyvora-anim","ai-book-anim","web-book-anim","hackathon-anim","fire-anim","makeup"];
-  Promise.all([load("maria-cut.webp"),...names.map(n=>load("shots/"+n+".webp"))]).then(([me,...shots])=>{
-    const ok=shots.filter(Boolean);if(done)return;if(!me||!ok.length){finish();return}
-    const pic=document.createElement("canvas");pic.width=pic.height=Math.round(S);
-    const p=pic.getContext("2d"),bg=p.createRadialGradient(S/2,S*.4,0,S/2,S/2,S*.75);
-    bg.addColorStop(0,"#2b62e8");bg.addColorStop(1,"#0b1033");p.fillStyle=bg;p.fillRect(0,0,S,S);p.drawImage(square(me,Math.round(S),true),0,0);
-    const thumbs=ok.map(i=>square(i,96,true)),hero=square(ok[0],700,false),ps=pic.width/N;
-    const spots=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++)spots.push([k,r]);
-    const from=spots.slice();for(let i=from.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[from[i],from[k]]=[from[k],from[i]]}
-    const h=from.findIndex(([k,r])=>k===mid&&r===mid),m=spots.findIndex(([k,r])=>k===mid&&r===mid);[from[h],from[m]]=[from[m],from[h]];
-    const tiles=spots.map(([k,r],i)=>({k,r,a:from[i][0],b:from[i][1],t:(i*7)%thumbs.length,d:Math.random(),hero:i===m}));
-    let t0;
-    requestAnimationFrame(function frame(ms){
-      if(done)return;t0??=ms;const t=(ms-t0)/1000;
-      g.globalAlpha=1;g.fillStyle="#07050a";g.fillRect(0,0,W,H);
-      const out=ease((t-.9)/2),z=Math.pow(Math.min(W*.8,H*.55)/q,1-out),boom=ease((t-7)/.7),sharp=ease((t-4.4)/.8);
-      const fx=bx+S/2,fy=by+S/2,oy=H*.45+(fy-H*.45)*out;
-      for(const d of tiles){
-        const f=ease((t-2.6-d.d*.8)/1.1),lift=Math.sin(f*Math.PI);
-        let x=bx+(d.a+(d.k-d.a)*f+.5)*q,y=by+(d.b+(d.r-d.b)*f+.5)*q;
-        x=fx+(x-fx)*z*(1+boom*(1+d.d*3));y=oy+(y-fy)*z*(1+boom*(1+d.d*3));
-        const s=q*z*(1+lift*.7+boom*d.d*3),w=s*Math.abs(Math.cos(f*Math.PI*2));
-        if(x+s<0||x-s>W||y+s<0||y-s>H)continue;
-        const gap=Math.min(2,q*.08)*(1-sharp),l=x-w/2,u=y-s/2;
-        g.globalAlpha=1-boom;g.drawImage(d.hero&&out<1?hero:thumbs[d.t],l+gap/2,u+gap/2,Math.max(0,w-gap),s-gap);
-        const mix=f*.78+sharp*.22;
-        if(mix){g.globalAlpha=mix*(1-boom);g.drawImage(pic,d.k*ps,d.r*ps,ps,ps,l+gap/2,u+gap/2,Math.max(0,w-gap),s-gap)}
-      }
-      const n=ease((t-5)/.6)*(1-boom);g.textAlign="center";g.textBaseline="middle";g.globalAlpha=n;
-      const fit=(txt,weight,size,y)=>{g.font=`${weight} ${size}px Syne, Arial, sans-serif`;const tw=g.measureText(txt).width;if(tw>W*.92)g.font=`${weight} ${size*W*.92/tw}px Syne, Arial, sans-serif`;g.fillText(txt,cx,y+(1-n)*24)};
-      g.fillStyle="#fff";fit("MARIA HUSSAIN",800,Math.min(S*.12,54),by+S+36);
-      g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer",700,16,by+S+72);
-      $("#solving").textContent=t>7?"":t<1?"> "+"Sahulat FraudGuard AI":t<5?"> meri pehchaan: mera kaam\u2026":"> welcome to my portfolio";
-      if(t<7.7)requestAnimationFrame(frame);else finish();
+  let started=false;setTimeout(()=>{if(!started)finish()},6000);
+  const lib=document.createElement("script");lib.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";lib.onerror=finish;
+  lib.onload=()=>{const me=new Image();me.onerror=finish;me.onload=()=>{if(done)return;try{run(me)}catch(e){console.error(e);finish()}};me.src="maria-cut.webp"};
+  document.head.append(lib);
+  function run(me){
+    started=true;
+    const T=THREE,W=innerWidth,H=innerHeight,R=new T.WebGLRenderer({canvas:$("#intro"),antialias:true});
+    R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H,false);R.setClearColor(0x07050a);
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,.1,200),far=Math.max(15,5/(Math.tan(Math.PI/9)*W/H));
+    scene.add(new T.HemisphereLight(0x9fd8ff,0x140a30,.75));
+    const sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(4,9,6);scene.add(sun);
+    const glow=new T.PointLight(0x7b4dff,1.6,30);glow.position.set(-4,3,2);scene.add(glow);
+    const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},rnd=(a,b)=>a+Math.random()*(b-a);
+    const std=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.35,metalness:.25},o));
+    /* board */
+    const box=new T.BoxGeometry(.96,.4,.96),light=std(0xcfefff),dark=std(0x1b3aa8),tiles=[];
+    for(let r=0;r<8;r++)for(let k=0;k<8;k++){const m=new T.Mesh(box,(r+k)%2?dark:light);m.userData={x:k-3.5,z:r-3.5,d:(r+k)*.035};scene.add(m);tiles.push(m)}
+    /* ghora */
+    const gold=std(0x7b4dff,{metalness:.55,roughness:.25,emissive:0x1a0a55}),knight=new T.Group();
+    knight.add(new T.Mesh(new T.LatheGeometry([[0,0],[.55,0],[.55,.12],[.42,.2],[.34,.45],[0,.45]].map(p=>new T.Vector2(p[0],p[1])),32),gold));
+    const s=new T.Shape();s.moveTo(-.32,.4);
+    [[-.38,.85],[-.2,1.2],[-.12,1.45],[-.02,1.68],[.08,1.45],[.28,1.36],[.6,1.02],[.52,.84],[.24,.93],[.08,.82],[.3,.55],[.32,.4]].forEach(p=>s.lineTo(p[0],p[1]));
+    const head=new T.ExtrudeGeometry(s,{depth:.24,bevelEnabled:true,bevelSize:.05,bevelThickness:.06,bevelSegments:3});head.translate(0,0,-.12);
+    knight.add(new T.Mesh(head,gold));knight.scale.setScalar(1.35);scene.add(knight);
+    /* tasveer aur 3D naam */
+    const flat=(w,h,draw)=>{const o=document.createElement("canvas");o.width=w;o.height=h;draw(o.getContext("2d"));const t=new T.CanvasTexture(o);return t};
+    const plane=(tex,w,h,o={})=>new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial(Object.assign({map:tex,transparent:true,depthWrite:false},o)));
+    const hero=new T.Group();scene.add(hero);
+    const sunDisc=new T.Mesh(new T.CircleGeometry(2.9,64),new T.MeshBasicMaterial({color:0x2164ff}));sunDisc.position.set(0,3.4,-1.6);hero.add(sunDisc);
+    const ratio=me.width/me.height,ph=Math.min(7,9/ratio);
+    const photo=plane(flat(me.width,me.height,x=>x.drawImage(me,0,0)),ph*ratio,ph);photo.position.set(0,ph/2-.9,-.6);hero.add(photo);
+    const letters=[];
+    [["MARIA",1.9,1.3],["HUSSAIN",1.35,-.25]].forEach(([word,size,y])=>{
+      const step=size*.69,x0=-(word.length-1)*step/2;
+      [...word].forEach((ch,i)=>{
+        const tex=col=>flat(256,256,x=>{x.font="800 190px Arial Black, Arial, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle=col;x.fillText(ch,128,136,240)});
+        const side=tex("#2450d8"),front=tex("#eafbff"),g=new T.Group();
+        for(let n=0;n<10;n++){const m=plane(n<9?side:front,size,size);m.material.alphaTest=.5;m.material.depthWrite=true;m.position.z=n*.035;g.add(m)}
+        g.userData={x:x0+i*step,y,n:letters.length};hero.add(g);letters.push(g);
+      });
     });
-  });
+    const moves=[[-2.5,2.5],[-1.5,.5],[.5,1.5],[.5,-.5]];let t0,boomed=false;
+    requestAnimationFrame(function frame(ms){
+      if(done){R.dispose();return}
+      t0??=ms;const t=(ms-t0)/1000,b=Math.max(0,t-3.6);
+      tiles.forEach(m=>{const u=m.userData,up=ease((t-u.d)/.45);
+        if(!b){m.position.set(u.x,-.2-(1-up)*6,u.z);return}
+        if(!u.v)u.v=[u.x*rnd(1.2,3),rnd(3,11),u.z*rnd(1.2,3),rnd(-6,6),rnd(-6,6)];
+        const v=u.v;m.position.set(u.x+v[0]*b,-.2+v[1]*b-6*b*b,u.z+v[2]*b);m.rotation.set(v[3]*b,0,v[4]*b)});
+      /* ghore ki chaalein, phir ooncha jump */
+      const m=Math.max(0,Math.min(2.999,(t-.9)/.6)),i=m|0,f=ease(m-i),[x1,z1]=moves[i],[x2,z2]=moves[i+1];
+      knight.position.set(x1+(x2-x1)*f,Math.sin(f*Math.PI)*1.5,z1+(z2-z1)*f);
+      if(t>2.75){const q=Math.min(1,(t-2.75)/.85);knight.position.set(.5*(1-q),Math.sin(q*Math.PI)*4.2,-.5*(1-q));knight.rotation.y=q*Math.PI*4}
+      knight.visible=t>.5&&!b;
+      if(b&&!boomed){boomed=true;glow.intensity=7}
+      glow.intensity+=(1.6-glow.intensity)*.08;
+      hero.visible=b>0;const rise=ease(b/1.1);
+      hero.position.y=(1-rise)*-7;sunDisc.scale.setScalar(ease((b-.2)/.8)||.001);
+      letters.forEach(g=>{const u=g.userData,a=ease((t-4.2-u.n*.08)/.6);g.visible=a>0;
+        g.position.set(u.x,u.y,1.2+(1-a)*9);g.rotation.y=(1-a)*Math.PI*1.5+Math.sin(t*1.6+u.n*.4)*.18*a});
+      const k=ease((t-3.6)/1.2),shake=b&&b<.45?(0.45-b)*.7:0;
+      cam.position.set(rnd(-shake,shake)+Math.sin(t*.6)*1.2*(1-k*.5),far*.62*(1-k)+2.2*k+rnd(-shake,shake),far*.78*(1-k)+far*k);
+      cam.lookAt(0,1.8*k,0);
+      R.render(scene,cam);
+      $("#solving").textContent=t<3.6?"> your move\u2026":t<5?"> checkmate \u2713":"Full Stack Developer \u00b7 AI Data Engineer";
+      if(t<7.6)requestAnimationFrame(frame);else finish();
+    });
+  }
 })();
 
 /* ---------- Small effects ---------- */
