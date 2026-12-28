@@ -156,3 +156,18 @@ h2 em{display:inline-block;transition:transform .3s,filter .3s;cursor:default}h2
 #orbit{top:60%}
 @media(max-width:800px){.hero{min-height:560px}.me{width:min(108%,60svh);bottom:25%}#orbit{top:54%}#orbit i{font-size:.72rem;padding:5px 11px}}
 @media(max-height:620px) and (min-width:600px){.me{height:86%;width:auto;bottom:0}#orbit{top:56%}#orbit i{font-size:.72rem;padding:5px 12px}.intro{bottom:14px}.intro p{margin:4px 0 10px;font-size:.85rem}.intro .btn{padding-top:8px;padding-bottom:8px}}
+
+/* mobile fixes */
+html{overflow-x:clip}
+#journey,.hero,#ask,#contact{overflow-x:clip}
+@media(max-width:800px){
+ #orbit{display:none}
+ .me{bottom:32%;width:min(100%,56svh)}
+ .hero::after{inset:45% 0 0;background:linear-gradient(transparent,#07050ae6 35%,var(--bg))}
+ .intro{bottom:88px}
+ .intro h1{font-size:1.6rem}
+ .intro p{margin:8px 0 14px;font-size:.82rem;line-height:1.5}
+ .intro .row{flex-wrap:nowrap;gap:8px}
+ .intro .btn{padding:10px 14px;font-size:.85rem;white-space:nowrap}
+ .ways span{min-width:0;overflow-wrap:anywhere;font-size:.9rem}
+}
