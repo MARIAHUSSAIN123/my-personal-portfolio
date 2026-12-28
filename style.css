@@ -161,7 +161,8 @@ h2 em{display:inline-block;transition:transform .3s,filter .3s;cursor:default}h2
 html{overflow-x:clip}
 #journey,.hero,#ask,#contact{overflow-x:clip}
 @media(max-width:800px){
- #orbit{display:none}
+ #orbit{display:block;top:50%}
+ #orbit i{font-size:.68rem;padding:4px 10px}
  .me{bottom:32%;width:min(100%,56svh)}
  .hero::after{inset:45% 0 0;background:linear-gradient(transparent,#07050ae6 35%,var(--bg))}
  .intro{bottom:88px}
@@ -171,3 +172,4 @@ html{overflow-x:clip}
  .intro .btn{padding:10px 14px;font-size:.85rem;white-space:nowrap}
  .ways span{min-width:0;overflow-wrap:anywhere;font-size:.9rem}
 }
+.laptop .lid{transition:transform .8s}
