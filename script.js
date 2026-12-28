@@ -90,7 +90,7 @@ function spin(t){
 spin(0);
 addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
   s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
-/* ---------- Opening: match the boxes -> tasveer khulti hai ---------- */
+/* ---------- Opening: projects -> mosaic -> tasveer -> naam ---------- */
 (()=>{
   let done=false;
   const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
@@ -98,51 +98,47 @@ addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/i
   if(calm){finish();return}
   document.body.classList.add("locked");
   const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2;
-  const S=Math.min(W*.92,H*.54,520),qw=S/4,qh=S/3,bx=cx-S/2,by=H*.42-S/2;
-  const cards=["React","Python","Node","AI","MongoDB","JS"].flatMap(n=>[{n},{n}]);
-  for(let i=cards.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[cards[i],cards[k]]=[cards[k],cards[i]]}
-  cards.forEach(d=>{d.flip=0;d.up=false;d.done=0});
-  let open=[],check=0,idle=0,auto=false,won=0,now=0;
+  const S=Math.min(W*.92,H*.56,580),N=W<800?17:23,q=S/N,bx=cx-S/2,by=H*.41-S/2,mid=(N-1)/2;
+  const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  const square=(img,s,top)=>{const o=document.createElement("canvas");o.width=o.height=s;const x=o.getContext("2d"),m=Math.min(img.width,img.height);
+    x.drawImage(img,(img.width-m)/2,top?0:(img.height-m)/2,m,m,0,0,s,s);return o};
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
-  const turn=d=>{if(d.done||d.up||open.length>1)return;d.up=true;open.push(d);if(open.length===2)check=now+(open[0].n===d.n?.35:.75)};
-  c.onpointerdown=e=>{const k=Math.floor((e.clientX-bx)/qw),r=Math.floor((e.clientY-by)/qh);if(k<0||k>3||r<0||r>2||won)return;idle=now;auto=false;turn(cards[r*4+k])};
-  const img=new Image();img.onerror=finish;
-  img.onload=()=>{
+  const names=["sahulat-anim","support-anim","travel","promaster","lyyvora-anim","ai-book-anim","web-book-anim","hackathon-anim","fire-anim","makeup"];
+  Promise.all([load("maria-cut.webp"),...names.map(n=>load("shots/"+n+".webp"))]).then(([me,...shots])=>{
+    const ok=shots.filter(Boolean);if(done)return;if(!me||!ok.length){finish();return}
     const pic=document.createElement("canvas");pic.width=pic.height=Math.round(S);
     const p=pic.getContext("2d"),bg=p.createRadialGradient(S/2,S*.4,0,S/2,S/2,S*.75);
-    bg.addColorStop(0,"#2450d8");bg.addColorStop(1,"#080b24");p.fillStyle=bg;p.fillRect(0,0,S,S);
-    const side=Math.min(img.width,img.height);p.drawImage(img,(img.width-side)/2,0,side,side,0,0,S,S);
-    let t0,prev=0,step=0;
+    bg.addColorStop(0,"#2b62e8");bg.addColorStop(1,"#0b1033");p.fillStyle=bg;p.fillRect(0,0,S,S);p.drawImage(square(me,Math.round(S),true),0,0);
+    const thumbs=ok.map(i=>square(i,96,true)),hero=square(ok[0],700,false),ps=pic.width/N;
+    const spots=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++)spots.push([k,r]);
+    const from=spots.slice();for(let i=from.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[from[i],from[k]]=[from[k],from[i]]}
+    const h=from.findIndex(([k,r])=>k===mid&&r===mid),m=spots.findIndex(([k,r])=>k===mid&&r===mid);[from[h],from[m]]=[from[m],from[h]];
+    const tiles=spots.map(([k,r],i)=>({k,r,a:from[i][0],b:from[i][1],t:(i*7)%thumbs.length,d:Math.random(),hero:i===m}));
+    let t0;
     requestAnimationFrame(function frame(ms){
-      if(done)return;t0??=ms;now=(ms-t0)/1000;const dt=Math.min(.05,now-prev);prev=now;
-      if(check&&now>=check){const [x,y]=open;if(x.n===y.n)x.done=y.done=now;else x.up=y.up=false;open=[];check=0}
-      /* koi tap na kare to khud hal ho jaye */
-      if(!auto&&now-idle>3)auto=true;
-      if(auto&&!won&&!check&&now>step){step=now+.22;const x=open[0]||cards.find(d=>!d.done);if(x){turn(x);if(open.length===1)turn(cards.find(d=>d!==x&&d.n===x.n))}}
-      if(!won&&cards.every(d=>d.done))won=now;
-      const w=won?ease((now-won-.3)/.6):0;
-      g.fillStyle="#07050a";g.fillRect(0,0,W,H);g.textAlign="center";g.textBaseline="middle";
-      cards.forEach((d,i)=>{
-        const k=i%4,r=i/4|0,x=bx+k*qw,y=by+r*qh,m=d.done?ease((now-d.done-.25)/.4):0,gap=3*(1-w);
-        d.flip+=Math.max(-dt*6,Math.min(dt*6,(d.up||d.done?1:0)-d.flip));
-        const front=d.flip>.5,s=Math.abs(Math.cos(d.flip*Math.PI));
-        g.save();g.translate(x+qw/2,y+qh/2);g.scale(s,1);
-        g.fillStyle=front?"#2164ff":"#1d2a63";g.fillRect(-qw/2+gap,-qh/2+gap,qw-gap*2,qh-gap*2);
-        g.fillStyle="#eafbff";g.font=`700 ${qw*(front?.19:.34)}px Outfit, Arial, sans-serif`;g.fillText(front?d.n:"?",0,0);
-        if(m){g.globalAlpha=m;g.drawImage(pic,k*qw,r*qh,qw,qh,-qw/2+gap,-qh/2+gap,qw-gap*2+.5,qh-gap*2+.5)}
-        g.restore();
-      });
-      if(w){
-        g.globalAlpha=w;
-        const fit=(txt,weight,size,y)=>{g.font=`${weight} ${size}px Syne, Arial, sans-serif`;const tw=g.measureText(txt).width;if(tw>W*.92)g.font=`${weight} ${size*W*.92/tw}px Syne, Arial, sans-serif`;g.fillText(txt,cx,y+(1-w)*24)};
-        g.fillStyle="#fff";fit("Maria Hussain",800,Math.min(S*.11,46),by+S+34);
-        g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer",700,16,by+S+68);g.globalAlpha=1;
+      if(done)return;t0??=ms;const t=(ms-t0)/1000;
+      g.globalAlpha=1;g.fillStyle="#07050a";g.fillRect(0,0,W,H);
+      const out=ease((t-.9)/2),z=Math.pow(Math.min(W*.8,H*.55)/q,1-out),boom=ease((t-7)/.7),sharp=ease((t-4.4)/.8);
+      const fx=bx+S/2,fy=by+S/2,oy=H*.45+(fy-H*.45)*out;
+      for(const d of tiles){
+        const f=ease((t-2.6-d.d*.8)/1.1),lift=Math.sin(f*Math.PI);
+        let x=bx+(d.a+(d.k-d.a)*f+.5)*q,y=by+(d.b+(d.r-d.b)*f+.5)*q;
+        x=fx+(x-fx)*z*(1+boom*(1+d.d*3));y=oy+(y-fy)*z*(1+boom*(1+d.d*3));
+        const s=q*z*(1+lift*.7+boom*d.d*3),w=s*Math.abs(Math.cos(f*Math.PI*2));
+        if(x+s<0||x-s>W||y+s<0||y-s>H)continue;
+        const gap=Math.min(2,q*.08)*(1-sharp),l=x-w/2,u=y-s/2;
+        g.globalAlpha=1-boom;g.drawImage(d.hero&&out<1?hero:thumbs[d.t],l+gap/2,u+gap/2,Math.max(0,w-gap),s-gap);
+        const mix=f*.78+sharp*.22;
+        if(mix){g.globalAlpha=mix*(1-boom);g.drawImage(pic,d.k*ps,d.r*ps,ps,ps,l+gap/2,u+gap/2,Math.max(0,w-gap),s-gap)}
       }
-      $("#solving").textContent=won?"> matched \u2713 welcome to my portfolio":"> match the boxes to meet me";
-      if(!won||now-won<2.8)requestAnimationFrame(frame);else finish();
+      const n=ease((t-5)/.6)*(1-boom);g.textAlign="center";g.textBaseline="middle";g.globalAlpha=n;
+      const fit=(txt,weight,size,y)=>{g.font=`${weight} ${size}px Syne, Arial, sans-serif`;const tw=g.measureText(txt).width;if(tw>W*.92)g.font=`${weight} ${size*W*.92/tw}px Syne, Arial, sans-serif`;g.fillText(txt,cx,y+(1-n)*24)};
+      g.fillStyle="#fff";fit("MARIA HUSSAIN",800,Math.min(S*.12,54),by+S+36);
+      g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer",700,16,by+S+72);
+      $("#solving").textContent=t>7?"":t<1?"> "+"Sahulat FraudGuard AI":t<5?"> meri pehchaan: mera kaam\u2026":"> welcome to my portfolio";
+      if(t<7.7)requestAnimationFrame(frame);else finish();
     });
-  };
-  img.src="maria-cut.webp";
+  });
 })();
 
 /* ---------- Small effects ---------- */
