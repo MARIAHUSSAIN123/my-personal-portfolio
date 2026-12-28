@@ -90,39 +90,56 @@ function spin(t){
 spin(0);
 addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
   s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
-/* ---------- Opening: zarre -> tasveer -> MARIA -> dhamaka ---------- */
+/* ---------- Opening: chess board -> puzzle (MARIA) -> portfolio ---------- */
 (()=>{
   let done=false;
   const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
   $("#skip").onclick=finish;
   if(calm){finish();return}
   document.body.classList.add("locked");
-  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2,cy=H*.46;
-  const sample=(w,h,draw)=>{const o=document.createElement("canvas");o.width=w;o.height=h;const x=o.getContext("2d");draw(x);return x.getImageData(0,0,w,h).data};
-  const img=new Image();img.onerror=finish;img.onload=()=>{
-    const w=img.width,h=img.height,d=sample(w,h,x=>x.drawImage(img,0,0)),k=Math.min(W*.86/w,H*.7/h),face=[];
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]<150)continue;
-      const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;if(l<.13&&(x+y)%2)continue;
-      face.push({x:cx+(x-w/2)*k,y:cy+(y-h/2)*k,c:l<.13?"#1a3d8f":l<.28?"#285dd8":l<.5?"#7445ff":l<.7?"#65e0ff":"#eafbff"})}
-    const tw=Math.min(W,900),th=240,td=sample(tw,th,x=>{x.font=`800 ${Math.min(tw/4.4,190)}px Syne, Arial, sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText("MARIA",tw/2,th/2)}),text=[];
-    for(let y=0;y<th;y+=4)for(let x=0;x<tw;x+=4)if(td[(y*tw+x)*4+3]>128)text.push({x:cx-tw/2+x,y:cy-th/2+y});
-    const R=Math.max(W,H),P=face.map((f,i)=>({f,t:text[i%text.length],a:Math.random()*7,r:R*(.15+Math.random()*.75),e:.6+Math.random()*1.8,j:Math.random()}));
-    const size=Math.max(2,k*.8),ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};let t0;
-    requestAnimationFrame(function frame(now){
-      if(done)return;t0??=now;const t=(now-t0)/1000;
-      g.globalCompositeOperation="source-over";g.fillStyle="rgba(7,5,10,.38)";g.fillRect(0,0,W,H);
-      for(const p of P){
-        const form=ease((t-.3-p.j*.7)/1.4),word=ease((t-3.3-p.j*.4)/.8),boom=ease((t-5.2)/.7),a=p.a+t*1.4;
-        let x=cx+Math.cos(a)*p.r,y=cy+Math.sin(a)*p.r*.45;
-        x+=(p.f.x-x)*form;y+=(p.f.y-y)*form;x+=(p.t.x-x)*word;y+=(p.t.y-y)*word;
-        x+=(x-cx)*boom*p.e*5;y+=(y-cy)*boom*p.e*5;
-        g.fillStyle=word>.5?(p.j<.5?"#65e0ff":p.j<.8?"#2164ff":"#eafbff"):p.f.c;g.fillRect(x,y,size,size);
-      }
-      $("#solving").textContent=t<2.4?"> training model… "+Math.min(100,Math.round(t/2.4*100))+"%":t<3.3?"> face recognised ✓":"> maria.portfolio.launch()";
-      if(t<5.6)requestAnimationFrame(frame);else finish();
-    });
+  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2,cy=H*.44;
+  const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+  const S=Math.min(W*.86,H*.62,520),q=S/8,bx=cx-S/2,by=cy-S/2;
+  const path=[[1,7],[2,5],[4,4],[3,2],[5,3]];
+  const COLS=10,ROWS=3;let word,pieces,t0;
+  const build=()=>{
+    word=document.createElement("canvas");const x=word.getContext("2d"),max=W*.9;
+    x.font="800 200px Syne, Arial, sans-serif";
+    const fs=Math.min(190,200*max/x.measureText("MARIA").width*.96);
+    word.width=Math.ceil(max);word.height=Math.ceil(fs*1.3);
+    x.font=`800 ${fs}px Syne, Arial, sans-serif`;x.textAlign="center";x.textBaseline="middle";
+    const gr=x.createLinearGradient(0,0,word.width,0);gr.addColorStop(0,"#2164ff");gr.addColorStop(.5,"#65e0ff");gr.addColorStop(1,"#9b6bff");
+    x.fillStyle=gr;x.fillText("MARIA",word.width/2,word.height/2);
+    pieces=[];for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++)pieces.push({r,k,x:Math.random()*W,y:Math.random()*H,d:Math.random()*.5,a:Math.random()*3-1.5});
   };
-  img.src=FACE;
+  function board(t){
+    const out=1-ease((t-2.3)/.4);if(out<=0)return;
+    for(let r=0;r<8;r++)for(let k=0;k<8;k++){
+      const s=ease((t-(r+k)*.05)/.35)*out;g.globalAlpha=s;g.fillStyle=(r+k)%2?"#14286b":"#cfefff";
+      g.fillRect(bx+k*q+q*(1-s)/2,by+r*q+q*(1-s)/2,q*s+.5,q*s+.5)}
+    const m=Math.max(0,Math.min(path.length-1.001,(t-.8)/.35)),i=Math.floor(m),f=ease(m-i),[x1,y1]=path[i],[x2,y2]=path[i+1];
+    g.globalAlpha=ease((t-.6)/.3)*out;g.font=`${q*.95}px serif`;g.textAlign="center";g.textBaseline="middle";
+    g.shadowColor="#2164ff";g.shadowBlur=18;g.fillStyle="#7b4dff";
+    g.fillText("\u265E\uFE0E",bx+(x1+(x2-x1)*f+.5)*q,by+(y1+(y2-y1)*f+.5)*q-Math.sin(f*Math.PI)*q*.7);
+    g.shadowBlur=0;g.globalAlpha=1;
+  }
+  function puzzle(t){
+    if(t<2.5)return;
+    const pw=word.width/COLS,ph=word.height/ROWS,ox=cx-word.width/2,oy=cy-word.height/2;
+    for(const p of pieces){
+      const f=ease((t-2.6-p.d)/1.1),x=p.x+(ox+p.k*pw-p.x)*f,y=p.y+(oy+p.r*ph-p.y)*f;
+      g.save();g.globalAlpha=ease((t-2.5)/.3);g.translate(x+pw/2,y+ph/2);g.rotate(p.a*(1-f));
+      g.drawImage(word,p.k*pw,p.r*ph,pw,ph,-pw/2,-ph/2,pw+.5,ph+.5);
+      g.strokeStyle=`rgba(101,224,255,${.6*(1-ease((t-4.3)/.3))})`;g.strokeRect(-pw/2,-ph/2,pw,ph);g.restore();
+    }
+  }
+  function frame(now){
+    if(done)return;t0??=now;const t=(now-t0)/1000;
+    g.fillStyle="#07050a";g.fillRect(0,0,W,H);board(t);puzzle(t);
+    $("#solving").textContent=t<2.5?"> your move\u2026":t<4.3?"> solving puzzle\u2026":"> maria.portfolio.launch()";
+    if(t<5.2)requestAnimationFrame(frame);else finish();
+  }
+  Promise.race([document.fonts.load("800 190px Syne").catch(()=>{}),new Promise(r=>setTimeout(r,700))]).then(()=>{build();requestAnimationFrame(frame)});
 })();
 
 /* ---------- Small effects ---------- */
