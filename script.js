@@ -29,22 +29,35 @@ $$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.cla
 
 /* ---------- Laptop showcase: scroll se website chalti hai ---------- */
 const work=$("#work"),screen=$("#screen"),laptop=$("#laptop");let cur=-1;
-work.style.height=featured.length*130+100+"vh";
 screen.innerHTML=featured.map(p=>`<div class="page" style="--h:${p.h||30}"><div class="ph"><b>${p.t}</b><span>${p.tag}</span></div>${p.img?`<img src="${p.img}" alt="${p.t} website" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`:""}${p.video?`<video src="${p.video}" muted loop playsinline preload="metadata" onloadeddata="this.parentNode.classList.add('has')" onerror="this.remove()"></video>`:""}</div>`).join("");
 const playing=()=>[...screen.children].forEach(c=>{const v=c.querySelector("video");if(v)c.classList.contains("on")?v.play().catch(()=>{}):v.pause()});
 $("#dots").innerHTML=featured.map((p,i)=>`<button aria-label="${p.t}"></button>`).join("");
-const span=()=>(work.offsetHeight-innerHeight)/featured.length;
-$$("#dots button").forEach((b,i)=>b.onclick=()=>scrollTo(0,work.offsetTop+span()*(i+.1)));
-function scrub(){
-  const top=work.getBoundingClientRect().top,pos=Math.max(0,Math.min(featured.length-.001,-top/span())),i=Math.floor(pos),f=pos-i;
-  laptop.style.setProperty("--open",calm?1:Math.max(0,Math.min(1,(innerHeight*.85-top)/(innerHeight*.85))));
-  if(i!==cur){cur=i;const p=featured[i];$("#ptag").textContent=String(i+1).padStart(2,"0")+" / "+String(featured.length).padStart(2,"0")+" · "+p.tag;
-    $("#ptitle").textContent=p.t;$("#pdesc").textContent=p.d;$("#plinks").innerHTML=links(p);
-    [...screen.children].forEach((c,n)=>c.classList.toggle("on",n===i));$$("#dots button").forEach((b,n)=>b.classList.toggle("on",n===i));playing()}
-  const img=screen.children[i].querySelector("img");
-  if(img)img.style.transform=`translateY(${-Math.max(0,img.offsetHeight-screen.clientHeight)*Math.max(0,Math.min(1,(f-.08)/.84))}px)`;
+/* auto slider: scroll ki zaroorat nahi */
+const DUR=4500,N=featured.length;let t=0,last=0,seen=false;
+function show(n){
+  cur=(n+N)%N;t=0;const p=featured[cur];
+  $("#ptag").textContent=String(cur+1).padStart(2,"0")+" / "+String(N).padStart(2,"0")+" · "+p.tag;
+  $("#ptitle").textContent=p.t;$("#pdesc").textContent=p.d;$("#plinks").innerHTML=links(p);
+  [...screen.children].forEach((c,k)=>c.classList.toggle("on",k===cur));
+  $$("#dots button").forEach((b,k)=>b.classList.toggle("on",k===cur));playing();
+  const img=screen.children[cur].querySelector("img");if(img)img.style.transform="";
 }
-scrub();addEventListener("scroll",scrub,{passive:true});addEventListener("resize",scrub);
+function tick(now){
+  const dt=Math.min(100,now-(last||now));last=now;
+  if(seen&&!calm&&!document.querySelector("#zoom.on")){
+    t+=dt;if(t>=DUR)show(cur+1);
+    const img=screen.children[cur].querySelector("img");
+    if(img)img.style.transform=`translateY(${-Math.max(0,img.offsetHeight-screen.clientHeight)*Math.max(0,Math.min(1,(t/DUR-.08)/.84))}px)`;
+  }
+  requestAnimationFrame(tick);
+}
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;laptop.style.setProperty("--open",seen||calm?1:0)},{threshold:.35}).observe(work);
+$$("#dots button").forEach((b,i)=>b.onclick=()=>show(i));
+let x0=null,y0=0;
+work.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+work.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1))},{passive:true});
+show(0);requestAnimationFrame(tick);
 
 /* ---------- Liquid silk background (WebGL) ---------- */
 (()=>{const c=$("#silk"),g=c.getContext("webgl");if(!g)return;
