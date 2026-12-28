@@ -1,1090 +1,192 @@
-// =====================================================
-// ===== TYPED TEXT =====================================
-// =====================================================
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.addEventListener("DOMContentLoaded", () => {
+/* ---------- Projects. Screenshot: img:"shots/naam.jpg" | link: live:"https://..." ---------- */
+const gh = r => "https://github.com/MARIAHUSSAIN123/" + r;
+const featured = [
+ {t:"Sahulat FraudGuard AI",tag:"AI · Hackathon",d:"Payment risk dashboard that scores transactions for fraud, built for Sahulat FemHack 2026 with Streamlit and SQLite.",h:230,img:"shots/sahulat-anim.webp",code:gh("sahulat-app"),live:"https://sahulat-app-5toy7srzsqmxklpm6fzd8n.streamlit.app/"},
+ {t:"Support Flow",tag:"Web app",d:"AI support desk: ticket triage, agent dashboard and live workflow demo.",h:265,img:"shots/support-anim.webp",code:gh("support-flow-frontend"),live:"https://support-flow-frontend-rho.vercel.app/"},
+ {t:"Deluxe Travel Express",tag:"Client · Booking system",d:"Luxury intercity travel booking for Canada, frontend and backend.",img:"shots/travel.webp",code:gh("deluxetravelexpress"),live:"https://www.deluxetravelexpress.com"},
+ {t:"Pro Master Cleaning",tag:"Client · Canada",d:"Website for a cleaning and building maintenance company.",img:"shots/promaster.webp",code:gh("pro-master-frontend"),live:"https://www.masterprocleaning.ca"},
+ {t:"Lyyvora",tag:"Client · Business",d:"Custom business website with advanced UI and animations.",img:"shots/lyyvora-anim.webp",live:"https://marvelous-creponne-531960.netlify.app/",code:gh("client-project"),h:260},
+ {t:"AI & Data Science Book",tag:"RAG chatbot",d:"English and Roman Urdu book with an AI tutor, built with Docusaurus, Gemini and Qdrant.",img:"shots/ai-book-anim.webp",h:250,code:gh("rag-chatbot-book"),live:"https://rag-chatbot-book-two.vercel.app/"},
+ {t:"Modern Web App Book",tag:"RAG chatbot",d:"4 modules and 81 topics, with a tutor that explains any topic with examples.",img:"shots/web-book-anim.webp",h:200,code:gh("web-App-book-rag"),live:"https://web-app-book-rag.vercel.app/"},
+ {t:"Hackathon Data Science App",tag:"AI & Data · Hackathon",d:"Food delivery analytics on 38,964 records: cleaning, charts, insights and a chatbot, built with Streamlit.",img:"shots/hackathon-anim.webp",code:gh("Hackhaton-project-"),live:"https://mariahussain123-hackhaton-project--app-jodx46.streamlit.app/"},
+ {t:"Fire & Smoke Detection",tag:"AI · Computer vision",d:"MobileNetV2 transfer learning that classifies fire, smoke and normal images.",img:"shots/fire-anim.webp",h:210,code:gh("fire-smoke-deployment"),live:"https://fire-smoke-deployment-kdbt29frokyfxupphytqdi.streamlit.app/"},
+ {t:"Makeup Website",tag:"React",d:"Beauty services website with a cart.",img:"shots/makeup.webp",code:gh("makeup-with-react"),live:"https://makeup-with-react.vercel.app/"}
+];
+const projects = [
+ {t:"Resume Generator",c:"web",d:"CV builder with live preview",code:gh("hackhaton-resume"),live:"https://hackhaton-resume.vercel.app/"},
+ {t:"Complaint Portal",c:"web",d:"Authentication and database",code:gh("complain-portal"),live:"https://complain-portal-eight.vercel.app/"},
+ {t:"Chat Application",c:"web",d:"Realtime messaging with Firebase",code:gh("chatapp-firebase"),live:"https://taupe-froyo-e78f23.netlify.app/"},
+ {t:"Quiz App with Timer",c:"web",d:"Timer and backend",code:gh("Quiz-app"),live:"https://funny-lolly-2f0c2b.netlify.app/"},
+ {t:"Quiz App 2026",c:"web",d:"Instant scoring",code:gh("quiz-app-2026"),live:"https://quiz-app-2026-wine.vercel.app/"},
+];
+const links=p=>(p.live?`<a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>`:"")+(p.code?`<a href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:"");
+function draw(f="all"){$("#list").innerHTML=projects.filter(p=>f==="all"||p.c===f).map(p=>`<div class="line"><h3>${p.t}</h3><p>${p.d}</p><span>${links(p)}</span></div>`).join("")}
+draw();
+$$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.f)});
 
-    if (typeof Typed !== "undefined") {
+/* ---------- Laptop showcase: scroll se website chalti hai ---------- */
+const work=$("#work"),screen=$("#screen"),laptop=$("#laptop");let cur=-1;
+work.style.height=featured.length*130+100+"vh";
+screen.innerHTML=featured.map(p=>`<div class="page" style="--h:${p.h||30}"><div class="ph"><b>${p.t}</b><span>${p.tag}</span></div>${p.img?`<img src="${p.img}" alt="${p.t} website" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`:""}${p.video?`<video src="${p.video}" muted loop playsinline preload="metadata" onloadeddata="this.parentNode.classList.add('has')" onerror="this.remove()"></video>`:""}</div>`).join("");
+const playing=()=>[...screen.children].forEach(c=>{const v=c.querySelector("video");if(v)c.classList.contains("on")?v.play().catch(()=>{}):v.pause()});
+$("#dots").innerHTML=featured.map((p,i)=>`<button aria-label="${p.t}"></button>`).join("");
+const span=()=>(work.offsetHeight-innerHeight)/featured.length;
+$$("#dots button").forEach((b,i)=>b.onclick=()=>scrollTo(0,work.offsetTop+span()*(i+.1)));
+function scrub(){
+  const top=work.getBoundingClientRect().top,pos=Math.max(0,Math.min(featured.length-.001,-top/span())),i=Math.floor(pos),f=pos-i;
+  laptop.style.setProperty("--open",calm?1:Math.max(0,Math.min(1,(innerHeight*.85-top)/(innerHeight*.85))));
+  if(i!==cur){cur=i;const p=featured[i];$("#ptag").textContent=String(i+1).padStart(2,"0")+" / "+String(featured.length).padStart(2,"0")+" · "+p.tag;
+    $("#ptitle").textContent=p.t;$("#pdesc").textContent=p.d;$("#plinks").innerHTML=links(p);
+    [...screen.children].forEach((c,n)=>c.classList.toggle("on",n===i));$$("#dots button").forEach((b,n)=>b.classList.toggle("on",n===i));playing()}
+  const img=screen.children[i].querySelector("img");
+  if(img)img.style.transform=`translateY(${-Math.max(0,img.offsetHeight-screen.clientHeight)*Math.max(0,Math.min(1,(f-.08)/.84))}px)`;
+}
+scrub();addEventListener("scroll",scrub,{passive:true});addEventListener("resize",scrub);
 
-        const typedElement = document.querySelector(".typed-text");
+/* ---------- Liquid silk background (WebGL) ---------- */
+(()=>{const c=$("#silk"),g=c.getContext("webgl");if(!g)return;
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o};
+const p=g.createProgram();g.attachShader(p,sh(35633,"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"));
+g.attachShader(p,sh(35632,`precision mediump float;uniform vec2 r,m;uniform float t;
+void main(){vec2 u=(gl_FragCoord.xy*2.-r)/r.y;u+=m*.15;
+for(float i=1.;i<5.;i++){u.x+=.55/i*sin(i*1.7*u.y+t*.35);u.y+=.45/i*cos(i*1.4*u.x+t*.27);}
+float a=.5+.5*sin(u.x+u.y*1.6),b=pow(.5+.5*sin(u.x*2.3-u.y),5.);
+vec3 col=mix(vec3(.02,.01,.035),vec3(.06,.14,.62),a*a*a);col+=vec3(.48,.30,1.)*b*a*.75;
+float v=1.-.35*length((gl_FragCoord.xy-.5*r)/r.y);gl_FragColor=vec4(col*v,1.);}`));
+g.linkProgram(p);g.useProgram(p);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);
+g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,5126,false,0,0);
+const U=n=>g.getUniformLocation(p,n),R=U("r"),T=U("t"),M=U("m");let mx=0,my=0,on=true;
+const fit=()=>{c.width=c.offsetWidth*.5;c.height=c.offsetHeight*.5;g.viewport(0,0,c.width,c.height)};fit();addEventListener("resize",()=>{fit();if(calm)f(8000)});
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=.5-e.clientY/innerHeight});
+function f(t){g.uniform2f(R,c.width,c.height);g.uniform2f(M,mx,my);g.uniform1f(T,t/1000);g.drawArrays(4,0,3);if(!calm&&on)requestAnimationFrame(f)}
+new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(f)}).observe(c);
+requestAnimationFrame(f)})();
 
-        if (typedElement) {
-
-            new Typed(".typed-text", {
-
-                strings: [
-                    "AI Data Scientist",
-                    "Full Stack Developer",
-                    "Freelancer",
-                    "Content Creator",
-                    "Graphic Designer"
-                ],
-
-                typeSpeed: 70,
-                backSpeed: 40,
-                backDelay: 1500,
-                loop: true
-
-            });
-
-        }
-
-    }
-
-});
-
-
-// =====================================================
-// ACTIVE NAV LINK ON SCROLL
-// =====================================================
-
-const sections = document.querySelectorAll("section");
-const navLinksScroll = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 100;
-
-        if (window.pageYOffset >= sectionTop) {
-            current = section.getAttribute("id");
-        }
-
+/* ---------- 3D skill orbit, parallax, spotlight, loader ---------- */
+const orbit=$("#orbit"),skills=["React","Python","Node.js","MongoDB","AI","Deep Learning","Firebase","JavaScript","Gemini","Express"];
+orbit.innerHTML=skills.map(s=>`<i>${s}</i>`).join("");const chips=[...orbit.children];
+function spin(t){
+  const R=Math.min(innerWidth*.42,430);
+  chips.forEach((c,i)=>{const a=(calm?0:t/4500)+i/chips.length*Math.PI*2,z=Math.sin(a),s=.75+.3*(z+1)/2;
+    c.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*R}px,${z*70-Math.cos(a)*40}px) scale(${s})`;
+    c.style.zIndex=z>0?4:1;c.style.opacity=.45+.55*(z+1)/2});
+  if(!calm)requestAnimationFrame(spin)}
+spin(0);
+addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
+  s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
+/* ---------- Opening: zarre -> tasveer -> MARIA -> dhamaka ---------- */
+(()=>{
+  let done=false;
+  const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
+  $("#skip").onclick=finish;
+  if(calm){finish();return}
+  document.body.classList.add("locked");
+  const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2,cy=H*.46;
+  const sample=(w,h,draw)=>{const o=document.createElement("canvas");o.width=w;o.height=h;const x=o.getContext("2d");draw(x);return x.getImageData(0,0,w,h).data};
+  const img=new Image();img.onerror=finish;img.onload=()=>{
+    const w=img.width,h=img.height,d=sample(w,h,x=>x.drawImage(img,0,0)),k=Math.min(W*.86/w,H*.7/h),face=[];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]<150)continue;
+      const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;if(l<.13&&(x+y)%2)continue;
+      face.push({x:cx+(x-w/2)*k,y:cy+(y-h/2)*k,c:l<.13?"#1a3d8f":l<.28?"#285dd8":l<.5?"#7445ff":l<.7?"#65e0ff":"#eafbff"})}
+    const tw=Math.min(W,900),th=240,td=sample(tw,th,x=>{x.font=`800 ${Math.min(tw/4.4,190)}px Syne, Arial, sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText("MARIA",tw/2,th/2)}),text=[];
+    for(let y=0;y<th;y+=4)for(let x=0;x<tw;x+=4)if(td[(y*tw+x)*4+3]>128)text.push({x:cx-tw/2+x,y:cy-th/2+y});
+    const R=Math.max(W,H),P=face.map((f,i)=>({f,t:text[i%text.length],a:Math.random()*7,r:R*(.15+Math.random()*.75),e:.6+Math.random()*1.8,j:Math.random()}));
+    const size=Math.max(2,k*.8),ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};let t0;
+    requestAnimationFrame(function frame(now){
+      if(done)return;t0??=now;const t=(now-t0)/1000;
+      g.globalCompositeOperation="source-over";g.fillStyle="rgba(7,5,10,.38)";g.fillRect(0,0,W,H);
+      for(const p of P){
+        const form=ease((t-.3-p.j*.7)/1.4),word=ease((t-3.3-p.j*.4)/.8),boom=ease((t-5.2)/.7),a=p.a+t*1.4;
+        let x=cx+Math.cos(a)*p.r,y=cy+Math.sin(a)*p.r*.45;
+        x+=(p.f.x-x)*form;y+=(p.f.y-y)*form;x+=(p.t.x-x)*word;y+=(p.t.y-y)*word;
+        x+=(x-cx)*boom*p.e*5;y+=(y-cy)*boom*p.e*5;
+        g.fillStyle=word>.5?(p.j<.5?"#65e0ff":p.j<.8?"#2164ff":"#eafbff"):p.f.c;g.fillRect(x,y,size,size);
+      }
+      $("#solving").textContent=t<2.4?"> training model… "+Math.min(100,Math.round(t/2.4*100))+"%":t<3.3?"> face recognised ✓":"> maria.portfolio.launch()";
+      if(t<5.6)requestAnimationFrame(frame);else finish();
     });
+  };
+  img.src=FACE;
+})();
 
-    navLinksScroll.forEach(link => {
+/* ---------- Small effects ---------- */
+const roles=["living websites","smart AI products","real client results","future developers"];
+let n=0;
+if(!calm)setInterval(()=>{const el=$("#rotate");el.classList.add("out");setTimeout(()=>{el.textContent=roles[++n%roles.length];el.classList.remove("out")},350)},2600);
+$("#track").innerHTML+=$("#track").innerHTML;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
+$$(".reveal").forEach(s=>io.observe(s));
+$("#menu").onclick=()=>$("#menu").setAttribute("aria-expanded",$("#links").classList.toggle("open"));
+$("#links").onclick=()=>$("#links").classList.remove("open");
 
-        link.classList.remove("active");
+/* ---------- Contact ---------- */
+$("#form").onsubmit=e=>{
+  e.preventDefault();const f=e.target,msg=`Hi Maria, I'm ${f.n.value}.\n\n${f.m.value}`;
+  if(e.submitter.value==="wa")open("https://wa.me/923352374683?text="+encodeURIComponent(msg),"_blank");
+  else location.href=`mailto:mariahussain021@gmail.com?subject=Project enquiry from ${encodeURIComponent(f.n.value)}&body=${encodeURIComponent(msg)}`;
+};
 
-        if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-        }
+/* ---------- Speaking assistant ---------- */
+let history=[],muted=false,busy=false;
+const chat=$("#chat"),log=$("#log"),q=$("#q"),synth=window.speechSynthesis;
+const openChat=()=>{chat.hidden=false;q.focus()};
+const quiet=()=>{synth&&synth.cancel();document.body.classList.remove("speaking")};
+function speak(text){
+  if(!synth||muted)return;quiet();
+  const u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}*_#`]/gu,""));u.lang="en-US";u.rate=.95;
+  u.onstart=()=>document.body.classList.add("speaking");u.onend=u.onerror=()=>document.body.classList.remove("speaking");
+  synth.speak(u);
+}
+const add=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+async function send(message){
+  if(!message||busy)return;busy=true;openChat();quiet();add("me",message);q.value="";const b=add("bot","✨ Thinking…");
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});
+    const data=await r.json();if(!r.ok||!data.success)throw new Error(data.message);
+    b.textContent=data.reply;speak(data.reply);
+    history=[...history,{role:"user",content:message},{role:"assistant",content:data.reply}].slice(-12);
+  }catch(err){console.error(err);b.textContent="⚠️ Sorry, I can't connect to the AI right now."}
+  busy=false;log.scrollTop=log.scrollHeight;
+}
+$$("[data-open]").forEach(b=>b.onclick=openChat);
+$$("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+$("#close").onclick=()=>{chat.hidden=true;quiet()};
+$("#mute").onclick=e=>{muted=!muted;e.target.textContent=muted?"🔇":"🔊";if(muted)quiet()};
+$("#ask-form").onsubmit=e=>{e.preventDefault();send(q.value.trim())};
 
-    });
-
-});
-
-
-// =====================================================
-// SKILL RING ANIMATION
-// =====================================================
-
-const RING_CIRCUMFERENCE = 326.7256;
-const skillCards = document.querySelectorAll(".skill-card");
-
-if ("IntersectionObserver" in window) {
-
-    const ringObserver = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (!entry.isIntersecting) return;
-
-                const card = entry.target;
-
-                const percent = Number(
-                    card.getAttribute("data-percent")
-                );
-
-                const ring = card.querySelector(".ring-fg");
-
-                if (ring) {
-
-                    const offset =
-                        RING_CIRCUMFERENCE -
-                        (
-                            RING_CIRCUMFERENCE *
-                            percent /
-                            100
-                        );
-
-                    ring.style.strokeDashoffset = offset;
-                }
-
-                ringObserver.unobserve(card);
-
-            });
-
-        },
-        {
-            threshold: 0.4
-        }
-    );
-
-    skillCards.forEach(card => {
-        ringObserver.observe(card);
-    });
-
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$("#mic").hidden=true;else{
+  const rec=new SR();rec.lang="en-US";
+  rec.onresult=e=>send(e.results[0][0].transcript);
+  rec.onend=rec.onerror=()=>$("#mic").classList.remove("on");
+  $("#mic").onclick=()=>{quiet();try{rec.start();$("#mic").classList.add("on")}catch{rec.stop()}};
 }
 
-
-// =====================================================
-// SCROLL REVEAL
-// =====================================================
-
-const revealEls = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("in-view");
-
-                    revealObserver.unobserve(
-                        entry.target
-                    );
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-    revealEls.forEach(el => {
-        revealObserver.observe(el);
-    });
-
-}
-
-
-// =====================================================
-// PROJECT CARD 3D TILT
-// =====================================================
-
-const tiltCards =
-    document.querySelectorAll(".project-card");
-
-tiltCards.forEach(card => {
-
-    card.addEventListener("mousemove", event => {
-
-        const rect =
-            card.getBoundingClientRect();
-
-        const x =
-            event.clientX - rect.left;
-
-        const y =
-            event.clientY - rect.top;
-
-        const centerX =
-            rect.width / 2;
-
-        const centerY =
-            rect.height / 2;
-
-        const rotateX =
-            ((y - centerY) / centerY) * -6;
-
-        const rotateY =
-            ((x - centerX) / centerX) * 6;
-
-        card.style.transform =
-            `
-            translateY(-10px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            `;
-
-    });
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.transform =
-            "translateY(0) rotateX(0) rotateY(0)";
-
-    });
-
-});
-
-
-// =====================================================
-// CURSOR GLOW
-// =====================================================
-
-const glow =
-    document.querySelector(".cursor-glow");
-
-document.addEventListener("mousemove", event => {
-
-    if (!glow) return;
-
-    glow.style.left =
-        event.clientX + "px";
-
-    glow.style.top =
-        event.clientY + "px";
-
-});
-
-
-// =====================================================
-// COUNTER ANIMATION
-// =====================================================
-
-const counters =
-    document.querySelectorAll(".counter");
-
-if ("IntersectionObserver" in window) {
-
-    const counterObserver =
-        new IntersectionObserver(
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (!entry.isIntersecting) return;
-
-                    const counter =
-                        entry.target;
-
-                    const target =
-                        Number(
-                            counter.getAttribute(
-                                "data-target"
-                            )
-                        );
-
-                    const duration = 1300;
-                    const startTime =
-                        performance.now();
-
-                    const animateCounter =
-                        currentTime => {
-
-                            const progress =
-                                Math.min(
-                                    (
-                                        currentTime -
-                                        startTime
-                                    ) / duration,
-                                    1
-                                );
-
-                            const eased =
-                                1 -
-                                Math.pow(
-                                    1 - progress,
-                                    3
-                                );
-
-                            const current =
-                                Math.ceil(
-                                    target * eased
-                                );
-
-                            counter.innerText =
-                                current;
-
-                            if (progress < 1) {
-
-                                requestAnimationFrame(
-                                    animateCounter
-                                );
-
-                            } else {
-
-                                counter.innerText =
-                                    target;
-
-                            }
-
-                        };
-
-                    counter.innerText = "0";
-
-                    requestAnimationFrame(
-                        animateCounter
-                    );
-
-                    counterObserver.unobserve(
-                        counter
-                    );
-
-                });
-
-            },
-            {
-                threshold: 0.5
-            }
-        );
-
-    counters.forEach(counter => {
-
-        counter.innerText = "0";
-
-        counterObserver.observe(counter);
-
-    });
-
-}
-
-
-// =====================================================
-// NAVBAR TOGGLE
-// =====================================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        const toggle =
-            document.querySelector(".menu-toggle");
-
-        const nav =
-            document.querySelector(".nav-links");
-
-        if (!toggle || !nav) return;
-
-        toggle.addEventListener("click", () => {
-
-            nav.classList.toggle("active");
-
-            toggle.classList.toggle("active");
-
-        });
-
-        nav.querySelectorAll("a")
-            .forEach(link => {
-
-                link.addEventListener(
-                    "click",
-                    () => {
-
-                        nav.classList.remove(
-                            "active"
-                        );
-
-                        toggle.classList.remove(
-                            "active"
-                        );
-
-                    }
-                );
-
-            });
-
-    }
-);
-
-
-// =====================================================
-// 🤖 MARIA AI PORTFOLIO CHATBOT
-// =====================================================
-
-let chatHistory = [];
-
-
-// =====================================================
-// OPEN / CLOSE CHAT
-// =====================================================
-
-function toggleChat() {
-
-    const chat =
-        document.getElementById("chatbox");
-
-    if (!chat) return;
-
-    const isOpen =
-        chat.style.display === "flex";
-
-    if (isOpen) {
-
-        chat.style.display = "none";
-
-        // Stop voice when chat closes
-        if ("speechSynthesis" in window) {
-            speechSynthesis.cancel();
-        }
-
-    } else {
-
-        chat.style.display = "flex";
-
-        setTimeout(() => {
-
-            const input =
-                document.getElementById(
-                    "userInput"
-                );
-
-            if (input) {
-                input.focus();
-            }
-
-        }, 100);
-
-    }
-
-}
-
-
-// =====================================================
-// 🔊 TEXT TO SPEECH
-// =====================================================
-
-function speakReply(text) {
-
-    // Browser speech support check
-    if (!("speechSynthesis" in window)) {
-
-        console.warn(
-            "Speech Synthesis is not supported."
-        );
-
-        return;
-    }
-
-    if (!text) return;
-
-
-    // Stop previous speech
-    window.speechSynthesis.cancel();
-
-
-    // Remove emojis and unnecessary symbols
-    const cleanText =
-        text
-            .replace(
-                /[\u{1F300}-\u{1FAFF}]/gu,
-                ""
-            )
-            .replace(
-                /[*_#`]/g,
-                ""
-            )
-            .trim();
-
-
-    if (!cleanText) return;
-
-
-    const speech =
-        new SpeechSynthesisUtterance(
-            cleanText
-        );
-
-
-    // Voice settings
-    speech.lang = "en-US";
-
-    speech.rate = 0.95;
-
-    speech.pitch = 1;
-
-    speech.volume = 1;
-
-
-    // Try to select a natural English voice
-    const voices =
-        window.speechSynthesis.getVoices();
-
-    const preferredVoice =
-        voices.find(
-            voice =>
-                voice.lang === "en-US"
-        ) ||
-        voices.find(
-            voice =>
-                voice.lang.startsWith("en")
-        );
-
-    if (preferredVoice) {
-        speech.voice = preferredVoice;
-    }
-
-
-    // Speak
-    window.speechSynthesis.speak(
-        speech
-    );
-
-}
-
-
-// =====================================================
-// LOAD VOICES
-// =====================================================
-
-if ("speechSynthesis" in window) {
-
-    window.speechSynthesis.onvoiceschanged =
-        () => {
-
-            window.speechSynthesis.getVoices();
-
-        };
-
-}
-
-
-// =====================================================
-// SEND CHAT MESSAGE
-// =====================================================
-
-async function sendMessage() {
-
-    const input =
-        document.getElementById(
-            "userInput"
-        );
-
-    const chatBody =
-        document.getElementById(
-            "chatBody"
-        );
-
-
-    if (!input || !chatBody) {
-        return;
-    }
-
-
-    const message =
-        input.value.trim();
-
-
-    if (!message) {
-        return;
-    }
-
-
-    // Prevent duplicate requests
-    if (input.disabled) {
-        return;
-    }
-
-
-    // =================================================
-    // USER MESSAGE
-    // =================================================
-
-    const userMsg =
-        document.createElement(
-            "div"
-        );
-
-    userMsg.classList.add(
-        "user-msg"
-    );
-
-    userMsg.innerText =
-        message;
-
-    chatBody.appendChild(
-        userMsg
-    );
-
-
-    input.value = "";
-
-    input.disabled = true;
-
-
-    chatBody.scrollTop =
-        chatBody.scrollHeight;
-
-
-    // =================================================
-    // AI THINKING
-    // =================================================
-
-    const botMsg =
-        document.createElement(
-            "div"
-        );
-
-    botMsg.classList.add(
-        "bot-msg"
-    );
-
-    botMsg.innerText =
-        "✨ Thinking...";
-
-    chatBody.appendChild(
-        botMsg
-    );
-
-
-    chatBody.scrollTop =
-        chatBody.scrollHeight;
-
-
-    // =================================================
-    // CALL VERCEL API
-    // =================================================
-
-    try {
-
-        const response =
-            await fetch(
-                "/api/chat",
-                {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body: JSON.stringify({
-
-                        message:
-                            message,
-
-                        history:
-                            chatHistory
-
-                    })
-
-                }
-            );
-
-
-        // =================================================
-        // HTTP ERROR
-        // =================================================
-
-        if (!response.ok) {
-
-            throw new Error(
-                `HTTP Error: ${response.status}`
-            );
-
-        }
-
-
-        // =================================================
-        // JSON RESPONSE
-        // =================================================
-
-        const data =
-            await response.json();
-
-
-        console.log(
-            "AI RESPONSE:",
-            data
-        );
-
-
-        // =================================================
-        // API ERROR
-        // =================================================
-
-        if (
-            !data ||
-            !data.success
-        ) {
-
-            throw new Error(
-                data?.message ||
-                "AI service unavailable"
-            );
-
-        }
-
-
-        // =================================================
-        // AI REPLY
-        // =================================================
-
-        const reply =
-            data.reply ||
-            "Sorry, I couldn't generate a response.";
-
-
-        // Show reply
-        botMsg.innerText =
-            reply;
-
-
-        // 🔊 SPEAK AI REPLY
-        speakReply(reply);
-
-
-        // =================================================
-        // SAVE HISTORY
-        // =================================================
-
-        chatHistory.push({
-
-            role: "user",
-
-            content:
-                message
-
-        });
-
-
-        chatHistory.push({
-
-            role: "assistant",
-
-            content:
-                reply
-
-        });
-
-
-        // Keep last 12 messages
-        if (
-            chatHistory.length > 12
-        ) {
-
-            chatHistory =
-                chatHistory.slice(
-                    -12
-                );
-
-        }
-
-
-    } catch (error) {
-
-        console.error(
-            "CHAT ERROR:",
-            error
-        );
-
-
-        botMsg.innerText =
-            "⚠️ Sorry, I'm having trouble connecting to the AI right now.";
-
-    }
-
-
-    // =================================================
-    // ENABLE INPUT
-    // =================================================
-
-    input.disabled = false;
-
-    input.focus();
-
-    chatBody.scrollTop =
-        chatBody.scrollHeight;
-
-}
-
-
-// =====================================================
-// ENTER KEY
-// =====================================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        const input =
-            document.getElementById(
-                "userInput"
-            );
-
-        if (!input) return;
-
-        input.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Enter" &&
-                    !event.shiftKey
-                ) {
-
-                    event.preventDefault();
-
-                    sendMessage();
-
-                }
-
-            }
-        );
-
-    }
-);
-
-
-// =====================================================
-// 🌧️ CYAN NEON RAIN
-// =====================================================
-
-function createRain() {
-
-    if (
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches
-    ) {
-        return;
-    }
-
-
-    // Prevent duplicate rain
-    if (
-        document.querySelector(
-            ".rain-layer"
-        )
-    ) {
-        return;
-    }
-
-
-    const rain =
-        document.createElement(
-            "div"
-        );
-
-    rain.className =
-        "rain-layer";
-
-    rain.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-
-    const dropCount =
-        window.innerWidth < 700
-            ? 55
-            : 105;
-
-
-    const fragment =
-        document.createDocumentFragment();
-
-
-    for (
-        let i = 0;
-        i < dropCount;
-        i++
-    ) {
-
-        const drop =
-            document.createElement(
-                "span"
-            );
-
-        drop.className =
-            "rain-drop";
-
-
-        const height =
-            35 +
-            Math.random() * 95;
-
-
-        const left =
-            Math.random() * 110;
-
-
-        const duration =
-            3.2 +
-            Math.random() * 4.8;
-
-
-        const delay =
-            -(
-                Math.random() *
-                duration
-            );
-
-
-        drop.style.left =
-            `${left}%`;
-
-
-        drop.style.setProperty(
-            "--drop-height",
-            `${height}px`
-        );
-
-
-        drop.style.setProperty(
-            "--fall-time",
-            `${duration}s`
-        );
-
-
-        drop.style.setProperty(
-            "--delay",
-            `${delay}s`
-        );
-
-
-        fragment.appendChild(
-            drop
-        );
-
-    }
-
-
-    rain.appendChild(
-        fragment
-    );
-
-
-    document.body.prepend(
-        rain
-    );
-
-}
-
-
-// =====================================================
-// START RAIN
-// =====================================================
-
-if (
-    document.readyState ===
-    "loading"
-) {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        createRain
-    );
-
-} else {
-
-    createRain();
-
-}
-
-
-// =====================================================
-// HERO PARALLAX
-// =====================================================
-
-const hero =
-    document.querySelector(
-        ".hero"
-    );
-
-const aurora =
-    document.querySelector(
-        ".aurora"
-    );
-
-
-if (
-    hero &&
-    aurora &&
-    window.matchMedia(
-        "(pointer:fine)"
-    ).matches
-) {
-
-    hero.addEventListener(
-        "mousemove",
-        event => {
-
-            const rect =
-                hero.getBoundingClientRect();
-
-
-            const x =
-                (
-                    event.clientX -
-                    rect.left
-                ) /
-                rect.width -
-                0.5;
-
-
-            const y =
-                (
-                    event.clientY -
-                    rect.top
-                ) /
-                rect.height -
-                0.5;
-
-
-            aurora.style.transform =
-                `
-                translate3d(
-                    ${x * 18}px,
-                    ${y * 18}px,
-                    0
-                )
-                `;
-
-        }
-    );
-
-
-    hero.addEventListener(
-        "mouseleave",
-        () => {
-
-            aurora.style.transform =
-                "translate3d(0,0,0)";
-
-        }
-    );
-
-}
-
-
-// =====================================================
-// STAGGER ANIMATION
-// =====================================================
-
-document.querySelectorAll(
-    `
-    .skills-container,
-    .projects-container,
-    .services-container,
-    .experience-timeline
-    `
-).forEach(container => {
-
-    [
-        ...container.children
-    ].forEach(
-        (child, index) => {
-
-            child.style.transitionDelay =
-                `
-                ${Math.min(
-                    index * 70,
-                    420
-                )}ms
-                `;
-
-        }
-    );
-
-});
-
-
-// =====================================================
-// PAGE LOADED
-// =====================================================
-
-window.addEventListener(
-    "load",
-    () => {
-
-        document.body.classList.add(
-            "page-loaded"
-        );
-
-    }
-);
+/* ---------- Ask: waveform aur typing demo ---------- */
+$(".wave").innerHTML=Array.from({length:28},(_,i)=>`<i style="animation-delay:${-(i*37%90)/100}s"></i>`).join("");
+const asks=["What projects has Maria built?","Maria ne AI mein kya kaam kiya hai?","How can I hire Maria?"];
+if(calm)$("#demoq").textContent=asks[0];else{let a=0,c=0,back=false;(function type(){
+  const s=asks[a];c+=back?-1:1;$("#demoq").textContent=s.slice(0,c);let ms=back?25:65;
+  if(c===s.length){back=true;ms=1600}else if(c===0){back=false;a=(a+1)%asks.length}
+  setTimeout(type,ms)})()}
+/* ---------- Service cards: 3D tilt + roshni ---------- */
+$$(".svc").forEach(el=>{el.onpointermove=e=>{if(calm||e.pointerType!=="mouse")return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.setProperty("--x",x*100+"%");el.style.setProperty("--y",y*100+"%");el.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg)`};el.onpointerleave=()=>el.style.transform=""});
+/* ---------- Journey: line scroll ke saath bharti hai ---------- */
+const time=$("#time");
+function journey(){const r=time.getBoundingClientRect(),mark=innerHeight*.75;time.style.setProperty("--fill",Math.max(0,Math.min(1,(mark-r.top)/r.height)));
+  [...time.children].forEach(li=>li.classList.toggle("on",calm||li.getBoundingClientRect().top<mark))}
+journey();addEventListener("scroll",journey,{passive:true});
+
+;(()=>{const css=document.createElement("style");css.textContent=`.zoomable{cursor:zoom-in;transition:transform .25s,box-shadow .25s}.zoomable:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 50px #3d7bff66}#zoom{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:#05061aee;cursor:zoom-out}#zoom.on{display:grid}#zoom>*{max-width:92vw;max-height:86vh;border-radius:14px;box-shadow:0 0 60px #7b4dff88}`;document.head.append(css);
+const z=document.createElement("div");z.id="zoom";document.body.append(z);const close=()=>{z.className="";z.innerHTML=""};z.onclick=close;addEventListener("keydown",e=>e.key==="Escape"&&close());
+const pick=t=>t.closest&&t.closest("img[src*='shots/'],video");
+addEventListener("mouseover",e=>{const m=pick(e.target);m&&m.classList.add("zoomable")});
+addEventListener("click",e=>{const m=pick(e.target);if(!m||z.contains(m))return;e.preventDefault();const c=m.cloneNode();c.removeAttribute("style");c.removeAttribute("class");if(c.tagName==="VIDEO"){c.muted=c.loop=c.autoplay=c.controls=true}z.append(c);z.className="on"},true)})();
+
+;(()=>{const el=document.getElementById("typed");if(!el||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const w=["build web apps.","train ML models.","make RAG chatbots.","teach developers."];let i=0,n=w[0].length,del=true;(function tick(){n+=del?-1:1;el.textContent=w[i].slice(0,n);let t=del?35:75;if(!del&&n===w[i].length){del=true;t=1600}else if(del&&n===0){del=false;i=(i+1)%w.length;t=250}setTimeout(tick,t)})()})();
+
+;(()=>{const g=document.querySelector(".giant");if(!g)return;const fit=()=>{g.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(g);const w=r.getBoundingClientRect().width;if(w)g.style.fontSize=Math.min(100*g.parentElement.clientWidth*.94/w,g.parentElement.clientHeight*.46)+"px"};fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit)})();

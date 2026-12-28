@@ -1,728 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>Personal Portfolio</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maria Hussain | Full Stack & AI Developer</title>
+<meta name="description" content="Maria Hussain: MERN stack developer, AI & data science practitioner and instructor from Karachi.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <header>
-    <nav class="navbar">
-        
-        <!-- Logo -->
-        <div class="logo">
-            <span class="logo-text">Maria</span>
-        </div>
-
-        <!-- Links -->
-        <ul class="nav-links">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#services">My Services</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact Me</a></li>
-        </ul>
-
-        <!-- Resume Button -->
-        <a href="./cv.html" class="resume-btn">Resume</a>
-<div class="menu-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    </nav>
+<header class="nav">
+  <a class="logo" href="#home">Maria<i>.</i></a>
+  <nav id="links"><a href="#about">About</a><a href="#work">Work</a><a href="#ask">Ask my AI</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="cv.html">Resume</a></nav>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
-<!-- Chatbot Button -->
-<div class="chat-toggle" onclick="toggleChat()">
-    💬
-</div>
 
-<!-- Chatbot Box -->
-<div class="chatbox" id="chatbox">
-    <div class="chat-header">
-        Portfolio Assistant
-        <span onclick="toggleChat()">✖</span>
-    </div>
-
-    <div class="chat-body" id="chatBody">
-        <div class="bot-msg">
-            👋 Hi! I'm Maria's assistant. How can I help you?
-        </div>
-    </div>
-
-    <div class="chat-footer">
-        <input type="text" id="userInput" placeholder="Type your message...">
-        <button onclick="sendMessage()">Send</button>
-    </div>
-</div>
-
-
-  <section class="hero" id="home">
-    <div class="aurora">
-        <span class="aurora-blob blob-1"></span>
-        <span class="aurora-blob blob-2"></span>
-        <span class="aurora-blob blob-3"></span>
-    </div>
-
-    <div class="hero-left">
-        <h5>BUILDING SCALABLE & MODERN WEB SOLUTIONS</h5>
-
-        <h1>
-            I'm a <br>
-            <span class="typed-text"></span>
-        </h1>
-
-        <p>
-            I create modern, scalable and high-performance digital experiences
-            for businesses and brands worldwide.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="https://github.com/MARIAHUSSAIN123" class="btn-primary">View My GitHub</a>
-            <a href="https://www.linkedin.com/in/maria-hussain-b53246306?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="btn-outline">view my Linkdlen</a>
-        </div>
-    </div>
-
-    <div class="hero-right">
-        <div class="hero-image">
-            <img src="my (1).png.jfif" alt="Maria">
-            <span class="tech-chip chip-1">AI</span>
-            <span class="tech-chip chip-2">React</span>
-            <span class="tech-chip chip-3">Python</span>
-            <span class="tech-chip chip-4">MERN</span>
-        </div>
-    </div>
+<div id="loader"><canvas id="intro"></canvas><p id="solving"></p><button id="skip">Skip ➜</button></div>
+<div class="spot" aria-hidden="true"></div>
+<section class="hero" id="home">
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <div class="giant" aria-hidden="true">MARIA</div>
+  <div class="halo" aria-hidden="true"></div>
+  <img class="me" src="maria-cut.webp" alt="Maria Hussain">
+  <div id="orbit" aria-hidden="true"></div>
+  <div class="intro">
+    <h1><span>I turn ideas into</span> <em id="rotate">living websites</em></h1>
+    <p>Maria Hussain · Full Stack & AI Developer · Instructor</p>
+    <div class="row"><a class="btn solid" href="#work">Explore my work</a><button class="btn" data-open>🎙 Talk to my AI</button></div>
+  </div>
 </section>
-<section class="about reveal" id="about">
-    <div class="about-container">
 
-        <div class="about-image">
-            <img src="my2 (2).png.jfif" alt="Maria">
-        </div>
-
-        <div class="about-content">
-            <h2>About Me</h2>
-            <h1>I'm Maria</h1>
-
-            <h4>Full Stack Developer | Freelancer</h4>
-
-            <p>
-                Passionate full stack developer with expertise in building
-                scalable web applications. I create modern, high-performance
-                digital experiences with clean and professional design.
-            </p>
-
-            <a href="#projects" class="about-btn">View Projects</a>
-        </div>
-
-    </div>
+<section id="about" class="reveal">
+  <div class="wide">
+    <h2>Developer by day,<br><em>teacher</em> at heart.</h2>
+    <div class="typer" aria-label="I build, train and teach">I <span id="typed">build web apps.</span></div>
+    <p>I'm Maria, a full stack MERN developer and freelancer. I build web applications from requirements to deployment, work in AI and data science, and teach students to build real projects of their own.</p>
+    <div class="about-cols"><div><h3>Build</h3><p>Web apps in the MERN stack, taken from requirements to deployment.</p><small>React · Node.js · Express · MongoDB</small></div><div><h3>AI &amp; data</h3><p>Fraud scoring, fire and smoke detection, and RAG chatbots.</p><small>Python · Machine Learning · Deep Learning</small></div><div><h3>Teach</h3><p>Helping students build real projects of their own.</p><small>AI &amp; Data Science · Web Development books</small></div></div>
+  </div>
 </section>
-<section class="skills reveal" id="skills">
-    <h2 class="section-title">My Skills</h2>
-    <p class="skills-sub">A quick look at the tools and technologies I work with</p>
 
-    <svg width="0" height="0" style="position:absolute">
-        <defs>
-            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#A855F7"></stop>
-                <stop offset="100%" stop-color="#7C3AED"></stop>
-            </linearGradient>
-        </defs>
-    </svg>
+<section class="marquee" aria-label="Skills"><div id="track">
+  <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Firebase</span><span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>Statistics</span><span>Generative AI</span>
+</div></section>
 
-    <div class="skills-group">
-        <h3 class="skills-group-title">Frontend &amp; Core</h3>
-        <div class="skills-container">
-
-            <div class="skill-card" data-percent="100">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">100%</span>
-                </div>
-                <p class="skill-name">HTML5</p>
-            </div>
-
-            <div class="skill-card" data-percent="95">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">95%</span>
-                </div>
-                <p class="skill-name">CSS3</p>
-            </div>
-
-            <div class="skill-card" data-percent="90">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">90%</span>
-                </div>
-                <p class="skill-name">JavaScript</p>
-            </div>
-
-            <div class="skill-card" data-percent="85">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">85%</span>
-                </div>
-                <p class="skill-name">React.js</p>
-            </div>
-
-            <div class="skill-card" data-percent="90">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">90%</span>
-                </div>
-                <p class="skill-name">Tailwind CSS</p>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="skills-group">
-        <h3 class="skills-group-title">Backend &amp; Tools</h3>
-        <div class="skills-container">
-
-            <div class="skill-card" data-percent="80">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">80%</span>
-                </div>
-                <p class="skill-name">Python</p>
-            </div>
-
-            <div class="skill-card" data-percent="85">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">85%</span>
-                </div>
-                <p class="skill-name">MongoDB</p>
-            </div>
-
-            <div class="skill-card" data-percent="80">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">80%</span>
-                </div>
-                <p class="skill-name">Express.js</p>
-            </div>
-
-            <div class="skill-card" data-percent="85">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">85%</span>
-                </div>
-                <p class="skill-name">Node.js</p>
-            </div>
-
-            <div class="skill-card" data-percent="75">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">75%</span>
-                </div>
-                <p class="skill-name">Firebase</p>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="skills-group">
-        <h3 class="skills-group-title">AI &amp; Data Science</h3>
-        <div class="skills-container">
-
-            <div class="skill-card" data-percent="85">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">85%</span>
-                </div>
-                <p class="skill-name">Machine Learning</p>
-            </div>
-
-            <div class="skill-card" data-percent="80">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">80%</span>
-                </div>
-                <p class="skill-name">Deep Learning</p>
-            </div>
-
-            <div class="skill-card" data-percent="78">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">78%</span>
-                </div>
-                <p class="skill-name">Statistics</p>
-            </div>
-
-            <div class="skill-card" data-percent="82">
-                <div class="skill-ring">
-                    <svg viewBox="0 0 120 120">
-                        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-                        <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
-                    </svg>
-                    <span class="skill-percent">82%</span>
-                </div>
-                <p class="skill-name">Generative AI</p>
-            </div>
-
-        </div>
-    </div>
+<section id="work">
+  <div class="pin">
+    <div class="pinfo"><h2>My <em>work</em></h2><small id="ptag"></small><h3 id="ptitle"></h3><p id="pdesc"></p><div id="plinks"></div><div id="dots"></div></div>
+    <div class="laptop" id="laptop"><div class="lid"><div class="screen" id="screen"></div></div><div class="base"></div></div>
+  </div>
 </section>
-<section class="projects reveal" id="projects">
-<h2 class="section-title">My Projects</h2>
- <div class="projects-container">
 
- <!-- AI Project 1: Fire & Smoke Detection -->
- <div class="project-card ai-card">
-<div class="project-img">
- <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWs1bHcza29nNXgyNnhoOHA2MGpidXk3cDMzM2RsYnNxbXVqMXRnYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/39DhBwd6SaReJToAka/giphy.gif" alt="Fire & Smoke Detection AI">
- <span class="ai-tag">AI</span>
-</div>
-<div class="project-content">
-<h3>Fire & Smoke Detection AI</h3>
-<p>Deep learning model that detects fire and smoke from images in real time, deployed as an interactive Streamlit app.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/fire-smoke-deployment.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://fire-smoke-deployment-kdbt29frokyfxupphytqdi.streamlit.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
- <!-- AI Project 2: Hackathon Data Science Project -->
- <div class="project-card ai-card">
-<div class="project-img">
- <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHdyM29veDlybjduZ2pmNXlsOXpsMTZzbmRhZmJxNXhtdjJqdHN1YiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/kzEm7kysWiCpN11uNq/200.gif" alt="Hackathon Data Science Project">
- <span class="ai-tag">AI</span>
-</div>
-<div class="project-content">
-<h3>Hackathon Data Science App</h3>
-<p>An AI-powered data analysis app built during a hackathon, turning raw data into clear, interactive insights.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/Hackhaton-project-.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://mariahussain123-hackhaton-project--app-jodx46.streamlit.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
- <!-- 1 Makeup Website -->
- <div class="project-card">
-<div class="project-img">
- <img src="https://i.pinimg.com/originals/49/68/80/496880c054dbfddfe86f9bcf32f61a38.gif" alt="Makeup Website">
-</div>
-<div class="project-content">
-<h3>Makeup Website</h3>
-<p>Modern beauty & cosmetics website with responsive design and smooth animations.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/makeup-with-react.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://makeup-with-react.vercel.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
-<!-- 2 Resume Generator -->
-<div class="project-card">
- <div class="project-img">
-<img src="https://i.pinimg.com/originals/88/6b/15/886b1598b09c5c588004570c4fd1e28c.gif" alt="Resume Generator">
-</div>
-<div class="project-content">
- <h3>Resume Generator</h3>
-<p>Dynamic resume builder that generates professional CVs instantly.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/hackhaton-resume.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://hackhaton-resume.vercel.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
- </div>
-
- <!-- 3 Chat App -->
- <div class="project-card">
-<div class="project-img">
-<img src="https://i.pinimg.com/originals/da/fa/31/dafa3119317cc7542447e970bc3143ac.gif" alt="Chat App">
-</div>
- <div class="project-content">
- <h3>Chat Application</h3>
-<p>Real-time messaging app using modern full-stack technologies.</p>
-
- <div class="project-links">
- <a href="https://github.com/MARIAHUSSAIN123/chatapp-firebase.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://taupe-froyo-e78f23.netlify.app/" target="_blank" class="btn">Live Demo</a>
- </div>
-</div>
-</div>
-
- <!-- 4 Client Website -->
-<div class="project-card">
- <div class="project-img">
-<img src="https://i.pinimg.com/originals/62/75/6e/62756e2c915e7df0ec3cb5711f6c3c24.gif" alt="Client Website">
-</div>
- <div class="project-content">
-<h3>fully functional quiz App</h3>
-<p>professional quiz app with timer and backend functionality.</p>
-
-<div class="project-links">
- <a href="https://github.com/MARIAHUSSAIN123/Quiz-app.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://funny-lolly-2f0c2b.netlify.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
- </div>
-
-<!-- 5 Lyyvora.com -->
- <div class="project-card">
-<div class="project-img">
-<img src="https://i.pinimg.com/originals/84/47/d8/8447d8400d397ad5ffd6059247026ee2.gif" alt="Lyyvora Website">
- </div>
-<div class="project-content">
- <h3>Lyyvora.com</h3>
-<p>Custom designed business website with advanced UI and animations.</p>
-
-<div class="project-links">
- <a href="https://www.lyyvora.com" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://lyyvora.com" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
- <!-- 6 Complaint Portal -->
-<div class="project-card">
-<div class="project-img">
- <img src="https://i.pinimg.com/originals/fd/ed/17/fded1765432df670e8dce05020ad58a1.gif" alt="Complaint Portal">
-</div>
-<div class="project-content">
-<h3>Complaint Portal</h3>
-<p>Full-stack complaint management system with authentication & database.</p>
-
-<div class="project-links">
- <a href="https://github.com/MARIAHUSSAIN123/complain-portal.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://complain-portal-eight.vercel.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
- </div>
-
-
-      <div class="project-card">
-<div class="project-img">
-<img src="https://i.pinimg.com/originals/7c/64/75/7c64754724c03d17faca37c5d102f760.gif" alt="Travel system">
-</div>
- <div class="project-content">
- <h3>Client Project Deluxe travel EXpress</h3>
-<p>fully functional frontent and backend booking travel system.</p>
-
- <div class="project-links">
- <a href="https://github.com/MARIAHUSSAIN123/deluxetravelexpress" target="_blank" class="btn">GitHub Repo</a>
-<a href="www.deluxetravelexpress.com" target="_blank" class="btn">Live Demo</a>
- </div>
-</div>
-</div>
-<div class="project-card">
-<div class="project-img">
- <img src="https://i.pinimg.com/originals/75/12/25/751225c847b9b94661278add7bd3eb8f.gif" alt="Makeup Website">
-</div>
-<div class="project-content">
-<h3>Js Quiz App</h3>
-<p>Quiz App 2026
-Interactive quiz platform with engaging questions, instant scoring, and a responsive user-friendly interface.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/quiz-app-2026.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="https://quiz-app-2026-wine.vercel.app/" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
-     <div class="project-card">
-<div class="project-img">
- <img src="https://i.pinimg.com/originals/f5/fb/5e/f5fb5efe6b9f1d5f11f19e69f67f5ccf.gif" alt="Makeup Website">
-</div>
-<div class="project-content">
-<h3>Another client project PRO MASTER CLEANING AND MAINTANANCE</h3>
-<p>
-Professional cleaning and maintenance services website featuring residential & commercial cleaning, deep cleaning, property maintenance, and reliable service solutions for Canadian clients.</p>
-
-<div class="project-links">
-<a href="https://github.com/MARIAHUSSAIN123/pro-master-frontend.git" target="_blank" class="btn">GitHub Repo</a>
-<a href="www.masterprocleaning.ca" target="_blank" class="btn">Live Demo</a>
-</div>
-</div>
-</div>
-
-</div>
-
-    
+<section id="more" class="reveal"><h2>And there's <em>more</em></h2>
+  <div class="tabs" id="tabs"><button class="on" data-f="all">All</button><button data-f="ai">AI & Data</button><button data-f="client">Client work</button><button data-f="web">Web apps</button></div>
+  <div id="list"></div>
 </section>
-<section class="services reveal" id="services">
-    <h2 class="section-title">My Services</h2>
 
-    <div class="services-container">
-
-        <!-- 1 Web Development -->
-        <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-code"></i>
-            </div>
-            <h3>Web Development</h3>
-            <p>Responsive modern websites using MERN stack & latest web technologies.</p>
-        </div>
-
-        <!-- 2 App Development -->
-        <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-mobile-alt"></i>
-            </div>
-            <h3>App Development</h3>
-            <p>Cross-platform apps with smooth UI/UX and optimal performance.</p>
-        </div>
-
-        <!-- 3 UI/UX Design -->
-        <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-globe"></i>
-            </div>
-            <h3>UI/UX Design</h3>
-            <p>Intuitive interfaces and engaging experiences for web & mobile.</p>
-        </div>
-
-        <!-- 4 Content Creator -->
-        <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-video"></i>
-            </div>
-            <h3>Content Creator</h3>
-            <p>Creative digital content for brands, social media & marketing campaigns.</p>
-        </div>
-
-        <!-- 5 Graphic Design -->
-        <div class="service-card">
-            <div class="service-icon">
-                <i class="fas fa-palette"></i>
-            </div>
-            <h3>Graphic Design</h3>
-            <p>Professional branding, social media posts, logos & visual identity design.</p>
-        </div>
-
-    </div>
+<section id="ask" class="split reveal">
+  <div class="stage">
+    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="disc"></span>
+    <img src="maria-work-cut.webp" alt="Maria at work">
+    <span class="bubble b1">Her AI work? 🤖</span><span class="bubble b2">Projects? 💻</span><span class="bubble b3">Hire her ✨</span>
+    <div class="wave" aria-hidden="true"></div>
+  </div>
+  <div>
+    <h2>Don't just scroll.<br><em>Ask.</em></h2>
+    <p class="lead">My assistant talks about my skills and projects, in English or Roman Urdu, and reads the answer aloud.</p>
+    <button class="demo" data-open><span class="live">● LIVE</span><span id="demoq"></span><span class="mic">🎙</span></button>
+    <div class="row"><button class="btn" data-q="What projects has Maria built?">Her projects?</button><button class="btn" data-q="What AI work has Maria done?">Her AI work?</button><button class="btn" data-q="How can I hire Maria?">How to hire her?</button></div>
+  </div>
 </section>
-<section class="experience reveal" id="experience">
-    <div class="experience-wrapper">
 
-        <!-- LEFT STATS -->
-        <div class="experience-stats">
-            <div class="stat">
-                <h1 class="counter" data-target="4">0</h1>
-                <p>Clients</p>
-            </div>
-
-            <div class="stat">
-                <h1 class="counter" data-target="10">0</h1>
-                <p>Projects</p>
-            </div>
-
-            <div class="stat">
-                <h1 class="counter" data-target="2">0</h1>
-                <p>Years Experience</p>
-            </div>
-        </div>
-
-        <!-- RIGHT TIMELINE -->
-        <div class="experience-timeline">
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>frontend Internship</h3>
-                <h4>Internee.pk</h4>
-                <p>
-                    Did internship of frontend and backend development and worked on real world projects using Mern stack
-                </p>
-            </div>
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>canadian client project</h3>
-                <h4>lyyvora.com</h4>
-                <p>
-                    work on a project for a canadian client and built a fully functional website with custom design and animations
-                </p>
-            </div>
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>Travel Booking Platform</h3>
-                <h4>deluxetravelexpress.com</h4>
-                <p>
-                    Built a fully functional travel booking system from scratch, frontend and backend, for a client - complete with a smooth booking flow and a clean, trustworthy design.
-                </p>
-            </div>
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>Canadian client project</h3>
-                <h4>masterprocleaning.ca</h4>
-                <p>
-                    Designed and developed a professional service website for a Canadian cleaning company, with responsive layout, service listings and an easy-to-use booking form.
-                </p>
-            </div>
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>Online AI & Web/App Instructor</h3>
-                <h4>Freelance</h4>
-                <p>
-                    Teaching AI, web development and app development online, helping students build real projects and understand concepts from the ground up.
-                </p>
-            </div>
-
-            <div class="exp-card">
-                <span class="dot"></span>
-                <h3>Teaching Assistant - Web & App Development</h3>
-                <h4>Numaish Campus</h4>
-                <p>
-                    1 year of experience as a teaching assistant, supporting students with web and app development coursework, labs and project guidance.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
+<section id="journey" class="reveal">
+  <h2 class="center">What I <em>do</em></h2>
+  <div class="services">
+    <div class="svc" style="--i:0"><span class="num">01</span><i class="ico">&lt;/&gt;</i><h3>Web development</h3><p>Responsive sites and MERN applications.</p><small>React · Node · MongoDB</small></div>
+    <div class="svc" style="--i:1"><span class="num">02</span><i class="ico">📱</i><h3>App development</h3><p>Cross-platform apps with smooth UI.</p><small>Mobile friendly</small></div>
+    <div class="svc" style="--i:2"><span class="num">03</span><i class="ico">🎨</i><h3>UI/UX design</h3><p>Clear, friendly interfaces.</p><small>Wireframe to screen</small></div>
+    <div class="svc" style="--i:3"><span class="num">04</span><i class="ico">🎓</i><h3>Training & teaching</h3><p>AI, web and app development, online and in class.</p><small>Bahria College · Online</small></div>
+    <div class="svc" style="--i:4"><span class="num">05</span><i class="ico">✒️</i><h3>Graphic design</h3><p>Branding, logos and social posts.</p><small>Visual identity</small></div>
+    <div class="svc" style="--i:5"><span class="num">06</span><i class="ico">🎬</i><h3>Content creation</h3><p>Digital content for brands.</p><small>Social media</small></div>
+  </div>
+  <h2 class="center gap">My <em>journey</em></h2>
+  <ol class="time" id="time">
+    <li><span class="node">💼</span><div class="card"><b>Frontend Internship</b><span>Internee.pk</span><p>Frontend and backend work on real projects with the MERN stack.</p></div></li>
+    <li><span class="node">🤝</span><div class="card"><b>Teaching Assistant, Web & App Development</b><span>Numaish Campus</span><p>One year supporting students with coursework, labs and projects.</p></div></li>
+    <li><span class="node">🌍</span><div class="card"><b>Client projects</b><span>Lyyvora · Deluxe Travel Express · Master Pro Cleaning</span><p>Business, travel booking, and cleaning service websites.</p></div></li>
+    <li><span class="node">💻</span><div class="card"><b>AI & Web/App Instructor</b><span>Freelance, online</span><p>Teaching students to build real projects from the ground up.</p></div></li>
+    <li><span class="node">🏫</span><div class="card"><u>NOW</u><b>Trainer, Web & App Development</b><span>Bahria College</span><p>Training students in modern web and app development through hands-on classes.</p></div></li>
+  </ol>
 </section>
-<section class="contact reveal" id="contact">
 
-    <div class="contact-container">
-
-        <h2 class="section-title">Contact <span>Me</span></h2>
-
-        <div class="contact-wrapper">
-
-            <!-- LEFT INFO -->
-            <div class="contact-info">
-                <h3>Let’s Work Together</h3>
-                <p>
-                    Have a project in mind or want to collaborate? 
-                    Feel free to reach out. I'm always open to discussing new opportunities.
-                </p>
-
-                <div class="info-item">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>mariahussain021@gmail.com</span>
-                </div>
-
-                <div class="info-item">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>+92 335 2374683</span>
-                </div>
-
-                <div class="info-item">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <span>Karachi, Pakistan</span>
-                </div>
-            </div>
-
-            <!-- RIGHT FORM -->
-            <form class="contact-form">
-
-                <div class="input-group">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                </div>
-
-                <input type="text" placeholder="Subject" required>
-
-                <textarea rows="6" placeholder="Your Message"></textarea>
-
-                <button type="submit" class="contact-btn">Send Message</button>
-
-            </form>
-
-        </div>
-
+<section id="contact" class="reveal">
+  <div class="big" aria-hidden="true"><div>LET'S WORK TOGETHER ✦ LET'S WORK TOGETHER ✦ </div></div>
+  <h2 class="center">Let's build <em>something.</em></h2>
+  <div class="glow"><div class="inner">
+    <div class="ways">
+      <a href="mailto:mariahussain021@gmail.com"><i>✉️</i><span><small>Email</small>mariahussain021@gmail.com</span></a>
+      <a href="https://wa.me/923352374683" target="_blank" rel="noopener"><i>💬</i><span><small>WhatsApp</small>+92 335 2374683</span></a>
+      <a href="https://github.com/MARIAHUSSAIN123" target="_blank" rel="noopener"><i>🐙</i><span><small>GitHub</small>MARIAHUSSAIN123</span></a>
+      <a href="https://www.linkedin.com/in/maria-hussain-b53246306" target="_blank" rel="noopener"><i>🔗</i><span><small>LinkedIn</small>Maria Hussain</span></a>
     </div>
-
+    <form id="form">
+      <input name="n" placeholder="Your name" required><textarea name="m" rows="6" placeholder="Tell me about your project" required></textarea>
+      <div class="row"><button class="btn solid" value="wa">Send on WhatsApp ➤</button><button class="btn" value="mail">Send by email</button></div>
+    </form>
+  </div></div>
 </section>
-<footer class="footer">
+<footer>© 2027 Maria Hussain</footer>
 
-    <div class="footer-container">
- <div class="footer-left">
-        <h3>Maria Hussain</h3>
-        <p>Web & App Developer | Freeelancer | MERN Stack Developer</p>
-
-       
-</div>
- <div class="footer-links">
-            <h4>Quick Links</h4>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-         <div class="footer-social">
-            <h4>Connect With Me</h4>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/maria-hussain-b53246306?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa-brands fa-linkedin"></i>L</a>
-                <a href="https://github.com/MARIAHUSSAIN123"><i class="fa-brands fa-github"></i>G</a>
-                <a href="#"><i class="fa-brands fa-instagram"></i>i</a>
-            </div>
-        </div>
-        <p class="copyright">
-            © 2026 Maria Hussain | All Rights Reserved
-        </p>
-
-    </div>
-
-</footer>
-
-
-
-<div class="cursor-glow"></div>
-
-<script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+<button class="fab" data-open aria-label="Open assistant"></button>
+<aside id="chat" aria-label="Portfolio assistant" hidden>
+  <div class="chead"><span>Maria's assistant</span><button id="mute" aria-label="Mute voice">🔊</button><button id="close" aria-label="Close">✕</button></div>
+  <div id="log" aria-live="polite"><p class="bot">👋 Hi! Ask me anything about Maria. You can type or use the mic.</p></div>
+  <form id="ask-form"><button type="button" id="mic" aria-label="Speak">🎙</button><input id="q" placeholder="Type your message…" autocomplete="off"><button aria-label="Send">➤</button></form>
+</aside>
+<script src="intro-data.js"></script>
 <script src="script.js"></script>
-    
 </body>
 </html>
