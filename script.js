@@ -90,7 +90,7 @@ function spin(t){
 spin(0);
 addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,s=document.documentElement.style;
   s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px");if(!calm){s.setProperty("--px",x);s.setProperty("--py",y)}});
-/* ---------- Opening: knight's tour se tasveer khulti hai ---------- */
+/* ---------- Opening: match the boxes -> tasveer khulti hai ---------- */
 (()=>{
   let done=false;
   const finish=()=>{if(done)return;done=true;document.body.classList.add("ready");document.body.classList.remove("locked");setTimeout(()=>$("#loader").remove(),1200)};
@@ -98,42 +98,48 @@ addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/i
   if(calm){finish();return}
   document.body.classList.add("locked");
   const c=$("#intro"),g=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cx=W/2;
-  const S=Math.min(W*.9,H*.54,560),q=S/8,bx=cx-S/2,by=H*.42-S/2;
-  /* Warnsdorff rule: agli chaal woh jahan se aage sab se kam raaste hon */
-  const M=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],used=new Set(["0,7"]),path=[[0,7]];
-  const next=([x,y])=>M.map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&a<8&&b>=0&&b<8&&!used.has(a+","+b));
-  const far=([x,y])=>(x-3.5)**2+(y-3.5)**2;
-  while(path.length<64){const n=next(path[path.length-1]).sort((a,b)=>next(a).length-next(b).length||far(b)-far(a))[0];if(!n)break;used.add(n+"");path.push(n)}
-  const STEP=.062,TOUR=.5+path.length*STEP;let t0;
+  const S=Math.min(W*.92,H*.54,520),qw=S/4,qh=S/3,bx=cx-S/2,by=H*.42-S/2;
+  const cards=["React","Python","Node","AI","MongoDB","JS"].flatMap(n=>[{n},{n}]);
+  for(let i=cards.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[cards[i],cards[k]]=[cards[k],cards[i]]}
+  cards.forEach(d=>{d.flip=0;d.up=false;d.done=0});
+  let open=[],check=0,idle=0,auto=false,won=0,now=0;
   const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+  const turn=d=>{if(d.done||d.up||open.length>1)return;d.up=true;open.push(d);if(open.length===2)check=now+(open[0].n===d.n?.35:.75)};
+  c.onpointerdown=e=>{const k=Math.floor((e.clientX-bx)/qw),r=Math.floor((e.clientY-by)/qh);if(k<0||k>3||r<0||r>2||won)return;idle=now;auto=false;turn(cards[r*4+k])};
   const img=new Image();img.onerror=finish;
   img.onload=()=>{
     const pic=document.createElement("canvas");pic.width=pic.height=Math.round(S);
     const p=pic.getContext("2d"),bg=p.createRadialGradient(S/2,S*.4,0,S/2,S/2,S*.75);
     bg.addColorStop(0,"#2450d8");bg.addColorStop(1,"#080b24");p.fillStyle=bg;p.fillRect(0,0,S,S);
-    const side=Math.min(img.width,img.height);
-    p.drawImage(img,(img.width-side)/2,0,side,side,0,0,S,S);
-    requestAnimationFrame(function frame(now){
-      if(done)return;t0??=now;const t=(now-t0)/1000,whole=ease((t-TOUR)/.5),moves=Math.max(0,(t-.5)/STEP);
-      g.fillStyle="#07050a";g.fillRect(0,0,W,H);
-      for(let r=0;r<8;r++)for(let k=0;k<8;k++){g.globalAlpha=ease((t-(r+k)*.02)/.25);g.fillStyle=(r+k)%2?"#10163a":"#1d2a63";g.fillRect(bx+k*q,by+r*q,q+.5,q+.5)}
-      path.forEach(([k,r],n)=>{
-        const f=ease((moves-n)/5);if(!f)return;
-        g.globalAlpha=1;const w=q*Math.abs(Math.cos((1-f)*Math.PI/2));
-        g.drawImage(pic,k*q,r*q,q,q,bx+k*q+(q-w)/2,by+r*q,w+.5,q+.5);
-        g.globalAlpha=(1-f)*.8+.25*(1-whole);g.strokeStyle="#65e0ff";g.strokeRect(bx+k*q,by+r*q,q,q);
+    const side=Math.min(img.width,img.height);p.drawImage(img,(img.width-side)/2,0,side,side,0,0,S,S);
+    let t0,prev=0,step=0;
+    requestAnimationFrame(function frame(ms){
+      if(done)return;t0??=ms;now=(ms-t0)/1000;const dt=Math.min(.05,now-prev);prev=now;
+      if(check&&now>=check){const [x,y]=open;if(x.n===y.n)x.done=y.done=now;else x.up=y.up=false;open=[];check=0}
+      /* koi tap na kare to khud hal ho jaye */
+      if(!auto&&now-idle>3)auto=true;
+      if(auto&&!won&&!check&&now>step){step=now+.22;const x=open[0]||cards.find(d=>!d.done);if(x){turn(x);if(open.length===1)turn(cards.find(d=>d!==x&&d.n===x.n))}}
+      if(!won&&cards.every(d=>d.done))won=now;
+      const w=won?ease((now-won-.3)/.6):0;
+      g.fillStyle="#07050a";g.fillRect(0,0,W,H);g.textAlign="center";g.textBaseline="middle";
+      cards.forEach((d,i)=>{
+        const k=i%4,r=i/4|0,x=bx+k*qw,y=by+r*qh,m=d.done?ease((now-d.done-.25)/.4):0,gap=3*(1-w);
+        d.flip+=Math.max(-dt*6,Math.min(dt*6,(d.up||d.done?1:0)-d.flip));
+        const front=d.flip>.5,s=Math.abs(Math.cos(d.flip*Math.PI));
+        g.save();g.translate(x+qw/2,y+qh/2);g.scale(s,1);
+        g.fillStyle=front?"#2164ff":"#1d2a63";g.fillRect(-qw/2+gap,-qh/2+gap,qw-gap*2,qh-gap*2);
+        g.fillStyle="#eafbff";g.font=`700 ${qw*(front?.19:.34)}px Outfit, Arial, sans-serif`;g.fillText(front?d.n:"?",0,0);
+        if(m){g.globalAlpha=m;g.drawImage(pic,k*qw,r*qh,qw,qh,-qw/2+gap,-qh/2+gap,qw-gap*2+.5,qh-gap*2+.5)}
+        g.restore();
       });
-      const m=Math.min(moves,path.length-1),i=Math.min(Math.floor(m),path.length-2),f=ease(m-i),[x1,y1]=path[i],[x2,y2]=path[i+1];
-      g.globalAlpha=1-whole;g.font=`${q*.95}px serif`;g.textAlign="center";g.textBaseline="middle";g.shadowColor="#65e0ff";g.shadowBlur=20;g.fillStyle="#fff";
-      g.fillText("\u265E\uFE0E",bx+(x1+(x2-x1)*f+.5)*q,by+(y1+(y2-y1)*f+.5)*q-Math.sin(f*Math.PI)*q*.6);
-      const n=ease((t-TOUR-.2)/.6);
-      g.globalAlpha=n;g.shadowBlur=12;
-      const fit=(txt,font,size,y)=>{g.font=font.replace("#",size);const w=g.measureText(txt).width;if(w>W*.92)g.font=font.replace("#",size*W*.92/w);g.fillText(txt,cx,y+(1-n)*24)};
-      fit("Maria Hussain","800 #px Syne, Arial, sans-serif",Math.min(S*.11,46),by+S+34);
-      g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer","500 #px Outfit, Arial, sans-serif",18,by+S+68);
-      g.shadowBlur=0;g.globalAlpha=1;
-      $("#solving").textContent=t<TOUR?`> knight's tour: ${Math.min(64,Math.floor(moves)+1)} / 64`:"> checkmate \u2713 welcome to my portfolio";
-      if(t<TOUR+2.6)requestAnimationFrame(frame);else finish();
+      if(w){
+        g.globalAlpha=w;
+        const fit=(txt,weight,size,y)=>{g.font=`${weight} ${size}px Syne, Arial, sans-serif`;const tw=g.measureText(txt).width;if(tw>W*.92)g.font=`${weight} ${size*W*.92/tw}px Syne, Arial, sans-serif`;g.fillText(txt,cx,y+(1-w)*24)};
+        g.fillStyle="#fff";fit("Maria Hussain",800,Math.min(S*.11,46),by+S+34);
+        g.fillStyle="#65e0ff";fit("Full Stack Developer · AI Data Engineer",700,16,by+S+68);g.globalAlpha=1;
+      }
+      $("#solving").textContent=won?"> matched \u2713 welcome to my portfolio":"> match the boxes to meet me";
+      if(!won||now-won<2.8)requestAnimationFrame(frame);else finish();
     });
   };
   img.src="maria-cut.webp";
