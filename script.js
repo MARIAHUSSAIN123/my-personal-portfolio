@@ -6,6 +6,7 @@ const gh = r => "https://github.com/MARIAHUSSAIN123/" + r;
 const featured = [
  {t:"Sahulat FraudGuard AI",tag:"AI · Hackathon",d:"Payment risk dashboard that scores transactions for fraud, built for Sahulat FemHack 2026 with Streamlit and SQLite.",h:230,img:"shots/sahulat-anim.webp",code:gh("sahulat-app"),live:"https://sahulat-app-5toy7srzsqmxklpm6fzd8n.streamlit.app/"},
  {t:"Support Flow",tag:"Web app",d:"AI support desk: ticket triage, agent dashboard and live workflow demo.",h:265,img:"shots/support-anim.webp",code:gh("support-flow-frontend"),live:"https://support-flow-frontend-rho.vercel.app/"},
+ {t:"Mezbaan",tag:"Client work · Food ordering",d:"Restaurant website for a Karachi eatery with delivery or pick-up selection, menu, cart and WhatsApp contact.",h:215,img:"shots/mezbaan-anim.webp",live:"https://mezbaan-frontend.vercel.app/"},
  {t:"Deluxe Travel Express",tag:"Client · Booking system",d:"Luxury intercity travel booking for Canada, frontend and backend.",img:"shots/travel.webp",code:gh("deluxetravelexpress"),live:"https://www.deluxetravelexpress.com"},
  {t:"Pro Master Cleaning",tag:"Client · Canada",d:"Website for a cleaning and building maintenance company.",img:"shots/promaster.webp",code:gh("pro-master-frontend"),live:"https://www.masterprocleaning.ca"},
  {t:"Lyyvora",tag:"Client · Business",d:"Custom business website with advanced UI and animations.",img:"shots/lyyvora-anim.webp",live:"https://marvelous-creponne-531960.netlify.app/",code:gh("client-project"),h:260},
